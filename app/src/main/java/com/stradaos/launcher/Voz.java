@@ -35,7 +35,8 @@ final class Voz {
         + "• «Cancela la ruta»\n"
         + "• «Abre WhatsApp», «abre ajustes», «abre Android Auto»\n"
         + "• «¿Qué hora es?», «¿qué canción es?»\n"
-        + "• «Lee mis mensajes», «responde», «dile que ya voy llegando»";
+        + "• «Lee mis mensajes», «responde», «dile que ya voy llegando»\n"
+        + "• Cualquier otra pregunta la responde el asistente (si configuraste la IA). Di «gracias» para terminar";
 
     /** El primer resultado del reconocedor que se entienda; si ninguno, UNKNOWN con el primero. */
     static Cmd parse(List<String> candidates) {

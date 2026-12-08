@@ -2423,6 +2423,7 @@ public class Nav {
                                         if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
                                             tts.setLanguage(new Locale(I18n.lang));
                                         }
+                                        applyVoice(app);
                                         tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                                             public void onStart(String utteranceId) { }
                                             public void onDone(String utteranceId) {
@@ -2464,6 +2465,54 @@ public class Nav {
                 tts.speak(text, TextToSpeech.QUEUE_FLUSH, params);
             }
         } catch (Throwable ignored) { }
+    }
+
+    /** 2.48: la voz elegida en Ajustes (nombre del motor de voz); sin elegir, la del idioma. */
+    static void applyVoice(Context c) {
+        if (Build.VERSION.SDK_INT < 21 || tts == null || c == null) return;
+        String want = c.getSharedPreferences("launcher", 0).getString("tts_voice", null);
+        try {
+            if (want == null) { tts.setLanguage(I18n.loc); return; }
+            for (android.speech.tts.Voice v : tts.getVoices()) {
+                if (want.equals(v.getName())) { tts.setVoice(v); return; }
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    /** Voces en español instaladas: {nombre interno, nombre para mostrar}. */
+    static List<String[]> voices() {
+        List<String[]> out = new ArrayList<String[]>();
+        if (Build.VERSION.SDK_INT < 21 || tts == null || !ttsReady) return out;
+        try {
+            List<android.speech.tts.Voice> all = new ArrayList<android.speech.tts.Voice>(tts.getVoices());
+            java.util.Collections.sort(all, new java.util.Comparator<android.speech.tts.Voice>() {
+                public int compare(android.speech.tts.Voice a, android.speech.tts.Voice b) { return a.getName().compareTo(b.getName()); }
+            });
+            int n = 0;
+            for (android.speech.tts.Voice v : all) {
+                Locale l = v.getLocale();
+                if (l == null || !"es".equals(l.getLanguage())) continue;
+                if (v.getFeatures() != null && v.getFeatures().contains("notInstalled")) continue;
+                n++;
+                String country = l.getDisplayCountry(new Locale("es"));
+                String kind = v.getName().toLowerCase(Locale.ROOT).contains("network") ? " · " + I18n.t("con internet") : "";
+                out.add(new String[]{v.getName(), I18n.t("Voz") + " " + n + (country.length() > 0 ? " · " + country : "") + kind});
+            }
+        } catch (Throwable ignored) { }
+        return out;
+    }
+
+    /** Calla la voz sin apagar el motor (para volver a escuchar al conductor). */
+    static void stopSpeaking() {
+        try { if (tts != null) tts.stop(); } catch (Throwable ignored) { }
+        abandonNavFocus();
+    }
+
+    static String voiceLabel(Context c) {
+        String want = c.getSharedPreferences("launcher", 0).getString("tts_voice", null);
+        if (want == null) return I18n.t("Automática");
+        for (String[] v : voices()) if (v[0].equals(want)) return v[1];
+        return I18n.t("Elegida");
     }
 
     public static void shutdownTts() {

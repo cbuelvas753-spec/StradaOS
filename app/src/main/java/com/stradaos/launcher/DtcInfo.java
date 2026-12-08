@@ -336,6 +336,17 @@ public class DtcInfo {
     private static String ask(Context c, String user) throws Exception { return ask(c, systemPrompt(), user); }
 
     private static String ask(Context c, String system, String user) throws Exception {
+        java.util.List<String[]> t = new java.util.ArrayList<String[]>();
+        t.add(new String[]{"user", user});
+        return askTurns(c, system, t, 4000, "low");
+    }
+
+    /** 2.48 (asistente): conversación de varios turnos ({"user"|"assistant", texto}) en otro hilo. */
+    static void chat(final Context c, final String system, final java.util.List<String[]> turns, final AiCb cb) {
+        background(cb, new Job() { public String run() throws Exception { return askTurns(c, system, turns, 1200, "low"); }});
+    }
+
+    private static String askTurns(Context c, String system, java.util.List<String[]> turns, int maxTokens, String effort) throws Exception {
         Net.init(c);                                   // TLS 1.2 y certificados actuales en Android 4.x
         boolean claude = anthropic(c);
         String model = model(c);
@@ -348,17 +359,19 @@ public class DtcInfo {
             body.put("model", model);
             JSONArray msgs = new JSONArray();
             msgs.put(new JSONObject().put("role", "system").put("content", system));
-            msgs.put(new JSONObject().put("role", "user").put("content", user));
+            for (String[] t : turns) msgs.put(new JSONObject().put("role", t[0]).put("content", t[1]));
             body.put("messages", msgs);
         } else {
             h = Net.open(baseUrl(c) + "/messages", 90000);
             h.setRequestProperty("anthropic-beta", "server-side-fallback-2026-07-01");
             body.put("model", model);
-            body.put("max_tokens", 4000);
-            body.put("output_config", new JSONObject().put("effort", "low"));     // respuesta corta: poco razonamiento
+            body.put("max_tokens", maxTokens);
+            body.put("output_config", new JSONObject().put("effort", effort));     // respuesta corta: poco razonamiento
             body.put("fallbacks", "default");
             body.put("system", system);
-            body.put("messages", new JSONArray().put(new JSONObject().put("role", "user").put("content", user)));
+            JSONArray msgs = new JSONArray();
+            for (String[] t : turns) msgs.put(new JSONObject().put("role", t[0]).put("content", t[1]));
+            body.put("messages", msgs);
         }
         auth(c, h);
         h.setRequestMethod("POST");

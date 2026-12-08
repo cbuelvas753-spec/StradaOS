@@ -474,6 +474,7 @@ public class Main extends Activity {
     @Override
     protected void onDestroy() {
         Msgs.listener = null;
+        h.removeCallbacks(JARVIS_LISTEN);
         if (Canal.PLAY) Pay.end();
         removeWelcome();
         try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
@@ -9578,10 +9579,16 @@ public class Main extends Activity {
     }
 
     private void voiceResult(int res, Intent data) {
+        boolean convo = jarvisConvo;
+        jarvisConvo = false;
         if (res != RESULT_OK || data == null) return;
         List<String> got = data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
-        if (got == null || got.isEmpty()) { say("No te escuché"); return; }
-        runVoice(Voz.parse(got));
+        if (got == null || got.isEmpty()) { if (!convo) say("No te escuché"); return; }
+        if (convo && Jarvis.isGoodbye(got.get(0))) { say("Con gusto"); hideMessageBanner(); return; }
+        Voz.Cmd c = Voz.parse(got);
+        // en una conversación con el asistente, lo que no es una orden clara sigue siendo conversación
+        if (convo && c.type == Voz.UNKNOWN && Jarvis.ready(this)) { jarvisAsk(got.get(0)); return; }
+        runVoice(c);
     }
 
     /** Respuesta hablada y en pantalla. */
@@ -9655,6 +9662,12 @@ public class Main extends Activity {
             case Voz.CANCEL:
                 return;
             default:
+                if (Jarvis.ready(this)) { jarvisAsk(c.heard); return; }
+                if (Jarvis.enabled(this) && !prefs.getBoolean("jarvis_hint_done", false)) {
+                    prefs.edit().putBoolean("jarvis_hint_done", true).apply();
+                    say(I18n.t("No entendí") + ". " + I18n.t("Para conversar conmigo, pon la API key de la IA en Ajustes, Comandos de voz"));
+                    return;
+                }
                 say(I18n.t("No entendí") + ": «" + c.heard + "»");
         }
     }
@@ -9963,6 +9976,108 @@ public class Main extends Activity {
     private void sendReply(Msgs.Msg m, String text) {
         if (Msgs.reply(this, m, text)) say("Enviado");
         else say("No se pudo enviar. Abre la app para responder");
+    }
+
+    // ───────────────────────── asistente por voz (2.48) ─────────────────────────
+
+    private boolean jarvisConvo;
+    private final Runnable JARVIS_LISTEN = new Runnable() { public void run() {
+        if (isFinishing() || Jarvis.busy) return;
+        jarvisConvo = true;
+        startVoice(REQ_VOICE, Jarvis.name(Main.this) + " · " + I18n.t("te escucho"));
+    }};
+
+    private Jarvis.Ctx jarvisCtx() {
+        Jarvis.Ctx x = new Jarvis.Ctx();
+        x.song = curTitle != null && curTitle.length() > 0 ? curTitle : null;
+        x.artist = curArtist != null && curArtist.length() > 0 ? curArtist : null;
+        x.city = prefs.getString("city_name", null);
+        try {
+            Nav.Route r = Nav.active;
+            if (r != null && !r.waypoints.isEmpty()) x.navTo = r.waypoints.get(r.waypoints.size() - 1).name;
+        } catch (Throwable ignored) { }
+        try { float k = currentKmh(); if (k >= 0) x.speedKmh = Math.round(k); } catch (Throwable ignored) { }
+        return x;
+    }
+
+    private void jarvisAsk(final String said) {
+        h.removeCallbacks(JARVIS_LISTEN);
+        showInfoBanner(Jarvis.name(this), I18n.t("Pensando…"), false);
+        Jarvis.ask(this, said, jarvisCtx(), new DtcInfo.AiCb() { public void on(String text, String error) {
+            if (isFinishing()) return;
+            if (text == null) {
+                say(error != null ? error : "No pude responder");
+                hideMessageBanner();
+                return;
+            }
+            Nav.speakAlways(Main.this, text);
+            showInfoBanner(Jarvis.name(Main.this), text, true);
+            if (prefs.getBoolean("jarvis_followup", true)) {
+                // escuchar de nuevo cuando termine de hablar (aprox.: ~70 ms por letra)
+                h.postDelayed(JARVIS_LISTEN, Math.min(45000, 1300 + text.length() * 70L));
+            }
+        }});
+    }
+
+    /** Tarjeta arriba con la respuesta del asistente. */
+    private void showInfoBanner(String title, String text, boolean done) {
+        if (root == null || root.getWidth() <= 0) return;
+        hideMessageBanner();
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (16 * s);
+        card.setPadding(pad, (int) (12 * s), pad, (int) (10 * s));
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(LIGHT ? 0xF2FFFFFF : 0xF2202226);
+        g.setCornerRadius(18 * s);
+        g.setStroke((int) Math.max(1, 1.5f * s), RED);
+        card.setBackground(g);
+        if (SDK >= 21) card.setElevation(10 * s);
+        TextView who = tv("", 15, RED, true);
+        who.setText(title);
+        card.addView(who);
+        TextView body = tv("", 17, TEXT, false);
+        body.setText(text);
+        body.setMaxLines(6);
+        body.setEllipsize(TextUtils.TruncateAt.END);
+        body.setPadding(0, (int) (4 * s), 0, (int) (8 * s));
+        card.addView(body);
+        if (done) {
+            LinearLayout btns = new LinearLayout(this);
+            btns.setGravity(Gravity.RIGHT);
+            TextView more = msgBtn("Seguir hablando", true);
+            more.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { h.removeCallbacks(JARVIS_LISTEN); Nav.stopSpeaking(); JARVIS_LISTEN.run(); } });
+            btns.addView(more);
+            TextView close = msgBtn("Cerrar", false);
+            close.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                h.removeCallbacks(JARVIS_LISTEN); Nav.stopSpeaking(); Jarvis.reset(); hideMessageBanner();
+            }});
+            btns.addView(close);
+            card.addView(btns);
+        }
+        msgBanner = new FrameLayout(this);
+        msgBanner.addView(card, new FrameLayout.LayoutParams(-1, -2));
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) Math.min(root.getWidth() - 24 * s, 600 * s), -2);
+        lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+        lp.topMargin = (int) (12 * s);
+        root.addView(msgBanner, lp);
+        h.removeCallbacks(HIDE_MSG);
+        h.postDelayed(HIDE_MSG, done ? 45000 : 60000);
+    }
+
+    /** Elegir entre las voces en español del motor de voz del equipo (Android 5+). */
+    private void pickTtsVoice() {
+        final List<String[]> vs = Nav.voices();
+        if (vs.isEmpty()) { toast("Todavía no hay voces: prueba de nuevo en unos segundos, o instala «Servicios de voz de Google»"); Nav.speakAlways(this, " "); return; }
+        String[] names = new String[vs.size() + 1];
+        names[0] = I18n.t("Automática");
+        for (int i = 0; i < vs.size(); i++) names[i + 1] = vs.get(i)[1];
+        new TB(this, dlg()).setTitle("Voz").setItems(names, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+            if (w == 0) prefs.edit().remove("tts_voice").apply(); else prefs.edit().putString("tts_voice", vs.get(w - 1)[0]).apply();
+            Nav.applyVoice(Main.this);
+            Nav.speakAlways(Main.this, I18n.t("Hola, así sueno ahora"));
+            showSettings(settingsCat);
+        }}).setNegativeButton("Cancelar", null).show();
     }
 
     private void navigateSavedSlot(String key, String label) {
@@ -14153,6 +14268,29 @@ public class Main extends Activity {
             prefs.edit().putBoolean("msg_autosend", i == 1).apply();
         }});
         if (!MediaListener.connected) row(ms, "Activar el acceso a notificaciones", "Sin esto StradaOS no ve los mensajes", null, new Runnable() { public void run() { askNotifAccess(); } });
+        LinearLayout jv = section(body, "Asistente (" + Jarvis.name(this) + ")");
+        toggle(jv, "Conversar con la IA", "Lo que no sea una orden (música, rutas…) se lo preguntas al asistente", prefs.getBoolean("jarvis_on", true), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("jarvis_on", i == 1).apply(); showSettings(settingsCat);
+        }});
+        row(jv, "IA y API key", "Claude, Gemini, Groq… es la misma que explica los códigos del motor",
+            I18n.t(DtcInfo.aiReady(this) ? "Configurada" : "Sin configurar"), obdGo("obd_ai"));
+        toggle(jv, "Seguir escuchando", "Después de responder vuelve a escuchar. Di «gracias» o «listo» para terminar", prefs.getBoolean("jarvis_followup", true), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("jarvis_followup", i == 1).apply();
+        }});
+        row(jv, "Nombre del asistente", null, Jarvis.name(this), new Runnable() { public void run() {
+            final android.widget.EditText et = field();
+            et.setSingleLine(true);
+            et.setText(Jarvis.name(Main.this));
+            FrameLayout wrap = new FrameLayout(Main.this);
+            int pd = (int) (20 * s);
+            wrap.setPadding(pd, pd / 2, pd, 0);
+            wrap.addView(et);
+            new TB(Main.this, dlg()).setTitle("Nombre del asistente").setView(wrap)
+                .setPositiveButton("Guardar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    prefs.edit().putString("jarvis_name", et.getText().toString().trim()).apply(); showSettings(settingsCat);
+                }}).setNegativeButton("Cancelar", null).show();
+        }});
+        if (SDK >= 21) row(jv, "Voz", "La voz con la que habla StradaOS (navegación, mensajes y asistente)", Nav.voiceLabel(this), new Runnable() { public void run() { pickTtsVoice(); } });
         LinearLayout dw = section(body, "Cajón de apps");
         int nh = hiddenApps().size();
         row(dw, "Apps ocultas", "No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones", nh == 0 ? I18n.t("Ninguna") : String.valueOf(nh),
