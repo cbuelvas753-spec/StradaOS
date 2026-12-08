@@ -13,7 +13,7 @@ final class Voz {
 
     static final int UNKNOWN = 0, PLAY = 1, PAUSE = 2, NEXT = 3, PREV = 4, PLAY_QUERY = 5,
         VOL_UP = 6, VOL_DOWN = 7, MUTE = 8, NAV_TO = 9, NAV_HOME = 10, NAV_WORK = 11, NAV_STOP = 12,
-        OPEN = 13, TIME = 14, WHAT_SONG = 15, HELP = 16, CANCEL = 17;
+        OPEN = 13, TIME = 14, WHAT_SONG = 15, HELP = 16, CANCEL = 17, READ_MSGS = 18, REPLY = 19;
 
     static final class Cmd {
         final int type;
@@ -34,7 +34,8 @@ final class Voz {
         + "• «Llévame a Macayepos», «llévame a casa», «al trabajo»\n"
         + "• «Cancela la ruta»\n"
         + "• «Abre WhatsApp», «abre ajustes», «abre Android Auto»\n"
-        + "• «¿Qué hora es?», «¿qué canción es?»";
+        + "• «¿Qué hora es?», «¿qué canción es?»\n"
+        + "• «Lee mis mensajes», «responde», «dile que ya voy llegando»";
 
     /** El primer resultado del reconocedor que se entienda; si ninguno, UNKNOWN con el primero. */
     static Cmd parse(List<String> candidates) {
@@ -56,6 +57,14 @@ final class Voz {
 
         // ── ayuda ──
         if (has(n, "que puedo decir", "que comandos", "ayuda", "que sabes hacer")) return new Cmd(HELP, null, heard);
+
+        // ── mensajes (2.48) ──
+        String rep = after(n, heard, new String[]{"respondele que", "responde que", "respondale que", "contestale que", "contesta que",
+            "dile que", "digale que", "escribele que", "respondele", "responde", "contestale", "contesta", "responder", "contestar"});
+        if (rep != null) return new Cmd(REPLY, rep.length() > 0 ? rep : null, heard);
+        if (has(n, "lee mis mensajes", "lee los mensajes", "lee el mensaje", "leer mensajes", "lee el ultimo mensaje", "que me escribieron",
+                "que me escribio", "tengo mensajes", "hay mensajes", "mensajes nuevos", "repite el mensaje", "repite", "quien me escribio"))
+            return new Cmd(READ_MSGS, null, heard);
 
         // ── navegación: detener ──
         if (n.matches(".*\\b(cancela|cancelar|detener|deten|para|parar|termina|terminar|quita|quitar|apaga|apagar)\\b.*\\b(ruta|navegacion|viaje|gps|guia)\\b.*"))

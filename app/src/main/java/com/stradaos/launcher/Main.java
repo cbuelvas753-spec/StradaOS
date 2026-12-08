@@ -203,6 +203,7 @@ public class Main extends Activity {
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         getWindow().setBackgroundDrawable(new ColorDrawable(BG));
         prefs = getSharedPreferences("launcher", MODE_PRIVATE);
+        Msgs.listener = new Msgs.Listener() { public void onMessage(Msgs.Msg m) { incomingMessage(m); } };
         I18n.init(this, prefs);
         Mirage.init(this, prefs);
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
@@ -472,6 +473,7 @@ public class Main extends Activity {
 
     @Override
     protected void onDestroy() {
+        Msgs.listener = null;
         if (Canal.PLAY) Pay.end();
         removeWelcome();
         try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
@@ -9549,7 +9551,9 @@ public class Main extends Activity {
         }
     }
 
-    private void startVoice() {
+    private void startVoice() { startVoice(REQ_VOICE, I18n.t("¿Qué hago?")); }
+
+    private void startVoice(int req, String prompt) {
         if (!voiceAvailable()) {
             new TB(this, dlg())
                 .setTitle("Comandos de voz")
@@ -9563,11 +9567,11 @@ public class Main extends Activity {
         String lang = prefs.getString("voice_lang", "es-CO");
         it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, lang);
         it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang);
-        it.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, I18n.t("¿Qué hago?"));
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, prompt);
         it.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
         if (SDK >= 23) it.putExtra("android.speech.extra.PREFER_OFFLINE", prefs.getBoolean("voice_offline", false));
         try {
-            startActivityForResult(it, REQ_VOICE);
+            startActivityForResult(it, req);
         } catch (Throwable e) {
             toast("No se pudo abrir el reconocimiento de voz");
         }
@@ -9641,6 +9645,12 @@ public class Main extends Activity {
             case Voz.HELP:
                 new TB(this, dlg()).setTitle("Comandos de voz").setMessage(Voz.HELP_TEXT).setPositiveButton("Entendido", null).show();
                 Nav.speakAlways(this, I18n.t("Puedes pedirme música, rutas, volumen o abrir apps"));
+                return;
+            case Voz.READ_MSGS:
+                readMessages();
+                return;
+            case Voz.REPLY:
+                replyTo(Msgs.last(), c.arg);
                 return;
             case Voz.CANCEL:
                 return;
@@ -9820,6 +9830,139 @@ public class Main extends Activity {
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if ((keyCode == 231 || keyCode == KeyEvent.KEYCODE_SEARCH) && prefs.getBoolean("voice_key", true)) return true;
         return super.onKeyDown(keyCode, event);
+    }
+
+    // ───────────────────────── mensajes en voz alta (2.48) ─────────────────────────
+
+    static final int REQ_VOICE_REPLY = 92;
+    private Msgs.Msg replyTarget;
+    private FrameLayout msgBanner;
+    private final Runnable HIDE_MSG = new Runnable() { public void run() { hideMessageBanner(); } };
+
+    private void incomingMessage(final Msgs.Msg m) {
+        Msgs.announce(this, m);
+        showMessageBanner(m);
+    }
+
+    /** Aviso arriba en el inicio: quién escribió, el mensaje y «Responder». Se va solo a los 20 s. */
+    private void showMessageBanner(final Msgs.Msg m) {
+        if (root == null || root.getWidth() <= 0) return;
+        hideMessageBanner();
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (16 * s);
+        card.setPadding(pad, (int) (12 * s), pad, (int) (10 * s));
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(LIGHT ? 0xF2FFFFFF : 0xF2202226);
+        g.setCornerRadius(18 * s);
+        g.setStroke((int) Math.max(1, 1.5f * s), RED);
+        card.setBackground(g);
+        if (SDK >= 21) card.setElevation(10 * s);
+        TextView who = tv("", 15, TEXT, true);
+        who.setText(m.app + " · " + m.sender);
+        who.setSingleLine(true);
+        who.setEllipsize(TextUtils.TruncateAt.END);
+        card.addView(who);
+        TextView body = tv("", 17, TEXT, false);
+        body.setText(prefs.getBoolean("msg_read_text", true) ? m.text : I18n.t("Mensaje nuevo"));
+        body.setMaxLines(3);
+        body.setEllipsize(TextUtils.TruncateAt.END);
+        body.setPadding(0, (int) (4 * s), 0, (int) (8 * s));
+        card.addView(body);
+        LinearLayout btns = new LinearLayout(this);
+        btns.setGravity(Gravity.RIGHT);
+        if (m.canReply()) {
+            TextView r = msgBtn("Responder", true);
+            r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hideMessageBanner(); replyTo(m, null); } });
+            btns.addView(r);
+        }
+        TextView again = msgBtn("Repetir", false);
+        again.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { Msgs.announce(Main.this, m); h.removeCallbacks(HIDE_MSG); h.postDelayed(HIDE_MSG, 20000); } });
+        btns.addView(again);
+        TextView close = msgBtn("Cerrar", false);
+        close.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hideMessageBanner(); } });
+        btns.addView(close);
+        card.addView(btns);
+        msgBanner = new FrameLayout(this);
+        msgBanner.addView(card, new FrameLayout.LayoutParams(-1, -2));
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) Math.min(root.getWidth() - 24 * s, 560 * s), -2);
+        lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+        lp.topMargin = (int) (12 * s);
+        root.addView(msgBanner, lp);
+        h.removeCallbacks(HIDE_MSG);
+        h.postDelayed(HIDE_MSG, 20000);
+    }
+
+    private TextView msgBtn(String label, boolean primary) {
+        TextView b = tv(label, 15, primary ? 0xFFFFFFFF : TEXT, true);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding((int) (18 * s), (int) (10 * s), (int) (18 * s), (int) (10 * s));
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(primary ? RED : 0x22888888);
+        g.setCornerRadius(22 * s);
+        b.setBackground(g);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+        lp.leftMargin = (int) (8 * s);
+        b.setLayoutParams(lp);
+        return b;
+    }
+
+    private void hideMessageBanner() {
+        h.removeCallbacks(HIDE_MSG);
+        if (msgBanner != null && root != null) root.removeView(msgBanner);
+        msgBanner = null;
+    }
+
+    /** «Lee mis mensajes»: los de la última media hora (los tres más recientes). */
+    private void readMessages() {
+        if (!MediaListener.connected) { say("Activa el acceso a notificaciones de StradaOS para leer tus mensajes"); return; }
+        List<Msgs.Msg> all = Msgs.all();
+        long since = System.currentTimeMillis() - 30 * 60000L;
+        List<Msgs.Msg> fresh = new ArrayList<Msgs.Msg>();
+        for (Msgs.Msg m : all) if (m.when >= since) fresh.add(m);
+        if (fresh.isEmpty()) { say("No tienes mensajes nuevos"); return; }
+        int from = Math.max(0, fresh.size() - 3);
+        StringBuilder sb = new StringBuilder();
+        for (int i = from; i < fresh.size(); i++) { if (sb.length() > 0) sb.append(". "); sb.append(Msgs.spoken(this, fresh.get(i))); }
+        Nav.speakAlways(this, sb.toString());
+        showMessageBanner(fresh.get(fresh.size() - 1));
+    }
+
+    /** Responder: con el texto ya dicho («dile que ya voy») o dictándolo ahora. */
+    private void replyTo(Msgs.Msg m, String text) {
+        if (m == null) { say("No hay mensajes para responder"); return; }
+        if (!m.canReply()) { say(I18n.t("No se puede responder ese mensaje desde aquí")); return; }
+        replyTarget = m;
+        if (text != null && text.trim().length() > 0) { confirmReply(m, text.trim()); return; }
+        startVoice(REQ_VOICE_REPLY, I18n.t("Respuesta para") + " " + m.sender);
+    }
+
+    private void replyDictated(int res, Intent data) {
+        Msgs.Msg m = replyTarget;
+        if (m == null || res != RESULT_OK || data == null) return;
+        List<String> got = data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
+        if (got == null || got.isEmpty() || got.get(0).trim().length() == 0) { say("No te escuché"); return; }
+        String t = got.get(0).trim();
+        if (Voz.norm(t).matches("(cancela|cancelar|nada|olvidalo|no)")) { say("Respuesta cancelada"); return; }
+        confirmReply(m, t.substring(0, 1).toUpperCase(Locale.ROOT) + t.substring(1));
+    }
+
+    /** Muestra lo que se va a enviar; se envía con un toque (o solo, si está activado «Enviar sin confirmar»). */
+    private void confirmReply(final Msgs.Msg m, final String text) {
+        if (prefs.getBoolean("msg_autosend", false)) { sendReply(m, text); return; }
+        Nav.speakAlways(this, I18n.t("Para") + " " + m.sender + ": " + text + ". " + I18n.t("¿Lo envío?"));
+        new TB(this, dlg())
+            .setTitle(I18n.t("Responder a") + " " + m.sender)
+            .setMessage("«" + text + "»")
+            .setPositiveButton("Enviar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { sendReply(m, text); } })
+            .setNeutralButton("Dictar otra vez", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { replyTo(m, null); } })
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    private void sendReply(Msgs.Msg m, String text) {
+        if (Msgs.reply(this, m, text)) say("Enviado");
+        else say("No se pudo enviar. Abre la app para responder");
     }
 
     private void navigateSavedSlot(String key, String label) {
@@ -12027,6 +12170,7 @@ public class Main extends Activity {
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req == REQ_VOICE) { voiceResult(res, data); return; }
+        if (req == REQ_VOICE_REPLY) { replyDictated(res, data); return; }
         if (req == REQ_HOME) { homeResult(); return; }
         if (Canal.PLAY && (req == REQ_MAP_DOC || req == REQ_VIDEO_TREE)) {
             if (res == RESULT_OK && data != null && data.getData() != null) {
@@ -13998,6 +14142,17 @@ public class Main extends Activity {
         row(vz, "¿Qué puedo decir?", null, null, new Runnable() { public void run() {
             new TB(Main.this, dlg()).setTitle("Comandos de voz").setMessage(Voz.HELP_TEXT).setPositiveButton("Entendido", null).show();
         }});
+        LinearLayout ms = section(body, "Mensajes en voz alta");
+        toggle(ms, "Leer mensajes nuevos", "WhatsApp, Telegram y SMS que lleguen a esta pantalla", prefs.getBoolean("msg_read", true), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("msg_read", i == 1).apply();
+        }});
+        toggle(ms, "Leer también el texto", "Apagado: solo dice quién escribió (útil con pasajeros)", prefs.getBoolean("msg_read_text", true), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("msg_read_text", i == 1).apply();
+        }});
+        toggle(ms, "Enviar sin confirmar", "Apagado: muestra la respuesta y espera que toques «Enviar»", prefs.getBoolean("msg_autosend", false), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("msg_autosend", i == 1).apply();
+        }});
+        if (!MediaListener.connected) row(ms, "Activar el acceso a notificaciones", "Sin esto StradaOS no ve los mensajes", null, new Runnable() { public void run() { askNotifAccess(); } });
         LinearLayout dw = section(body, "Cajón de apps");
         int nh = hiddenApps().size();
         row(dw, "Apps ocultas", "No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones", nh == 0 ? I18n.t("Ninguna") : String.valueOf(nh),
