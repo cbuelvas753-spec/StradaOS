@@ -1442,6 +1442,7 @@ public class Main extends Activity {
         build0(W, H);
         attachVehicle();
         attachPhone();
+        attachVoiceFab();
     }
 
     private void build0(int W, int H) {
@@ -4199,6 +4200,7 @@ public class Main extends Activity {
         {"carplay", "CarPlay", "phone_iphone"}, {"web", "Navegador web", "public"}, {"files", "Archivos", "folder"},
         {"nav_home", "Ir a Casa", "location_on"}, {"nav_work", "Ir a Trabajo", "directions_car"},
         {"obd", "Vehículo (OBD-II)", "car_repair"}, {"phone", "Celular", "phone_android"},
+        {"voice", "Comandos de voz", "mic"},
         {"settings", "Ajustes", "settings"}, {"apps", "Apps", "apps"},
     };
 
@@ -9527,7 +9529,297 @@ public class Main extends Activity {
         else if ("nav_work".equals(id)) navigateSavedSlot("nav_work", "Trabajo");
         else if ("obd".equals(id)) openVehiclePanel();
         else if ("phone".equals(id)) openPhonePanel();
+        else if ("voice".equals(id)) startVoice();
         else openDrawer();
+    }
+
+    // ───────────────────────── comandos de voz (2.48) ─────────────────────────
+    // Botón de micrófono flotante (se puede arrastrar), función «Comandos de voz» para la barra y la tecla de voz del
+    // volante. El reconocimiento lo hace el del sistema (app de Google): no pide permiso de micrófono a StradaOS.
+
+    static final int REQ_VOICE = 91;
+    private FrameLayout voiceFab;
+
+    private boolean voiceAvailable() {
+        try {
+            Intent it = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            return !getPackageManager().queryIntentActivities(it, 0).isEmpty();
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
+    private void startVoice() {
+        if (!voiceAvailable()) {
+            new TB(this, dlg())
+                .setTitle("Comandos de voz")
+                .setMessage("Esta pantalla no tiene reconocimiento de voz. Instala o actualiza la app «Google» desde la Play Store y vuelve a intentarlo.")
+                .setPositiveButton("Entendido", null)
+                .show();
+            return;
+        }
+        Intent it = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        String lang = prefs.getString("voice_lang", "es-CO");
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, lang);
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang);
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, I18n.t("¿Qué hago?"));
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        if (SDK >= 23) it.putExtra("android.speech.extra.PREFER_OFFLINE", prefs.getBoolean("voice_offline", false));
+        try {
+            startActivityForResult(it, REQ_VOICE);
+        } catch (Throwable e) {
+            toast("No se pudo abrir el reconocimiento de voz");
+        }
+    }
+
+    private void voiceResult(int res, Intent data) {
+        if (res != RESULT_OK || data == null) return;
+        List<String> got = data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
+        if (got == null || got.isEmpty()) { say("No te escuché"); return; }
+        runVoice(Voz.parse(got));
+    }
+
+    /** Respuesta hablada y en pantalla. */
+    private void say(String m) {
+        String t = I18n.t(m);
+        Toast.makeText(this, t, Toast.LENGTH_SHORT).show();
+        if (prefs.getBoolean("voice_reply", true)) Nav.speakAlways(this, t);
+    }
+
+    private void runVoice(final Voz.Cmd c) {
+        BtBridge.log("Voz: «" + c.heard + "» → " + c);
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        switch (c.type) {
+            case Voz.PLAY:
+                if (!am.isMusicActive()) mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE).onClick(null);
+                return;
+            case Voz.PAUSE:
+                if (am.isMusicActive()) mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE).onClick(null);
+                return;
+            case Voz.NEXT:
+                mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT).onClick(null);
+                return;
+            case Voz.PREV:
+                mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS).onClick(null);
+                return;
+            case Voz.PLAY_QUERY:
+                playFromSearch(c.arg);
+                return;
+            case Voz.VOL_UP:
+            case Voz.VOL_DOWN:
+                int dir = c.type == Voz.VOL_UP ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER;
+                for (int i = 0; i < 2; i++) am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir, i == 1 ? AudioManager.FLAG_SHOW_UI : 0);
+                return;
+            case Voz.MUTE:
+                if (SDK >= 23) am.adjustStreamVolume(AudioManager.STREAM_MUSIC, 101 /* ADJUST_TOGGLE_MUTE */, AudioManager.FLAG_SHOW_UI);
+                else if (am.isMusicActive()) mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE).onClick(null);
+                return;
+            case Voz.NAV_HOME:
+                voiceNavSaved("nav_home", "Casa");
+                return;
+            case Voz.NAV_WORK:
+                voiceNavSaved("nav_work", "Trabajo");
+                return;
+            case Voz.NAV_TO:
+                voiceNavTo(c.arg);
+                return;
+            case Voz.NAV_STOP:
+                if (Nav.active != null) { stopInternalNav(); say("Ruta cancelada"); }
+                else say("No hay ninguna ruta activa");
+                return;
+            case Voz.OPEN:
+                voiceOpen(c.arg);
+                return;
+            case Voz.TIME:
+                say(I18n.t("Son las") + " " + new SimpleDateFormat("h:mm a", new Locale("es", "CO")).format(new Date()).replace(". ", "").replace(".", ""));
+                return;
+            case Voz.WHAT_SONG:
+                if (curTitle == null || curTitle.length() == 0) say("No está sonando nada");
+                else say(curTitle + (curArtist != null && curArtist.length() > 0 ? ", " + I18n.t("de") + " " + curArtist : ""));
+                return;
+            case Voz.HELP:
+                new TB(this, dlg()).setTitle("Comandos de voz").setMessage(Voz.HELP_TEXT).setPositiveButton("Entendido", null).show();
+                Nav.speakAlways(this, I18n.t("Puedes pedirme música, rutas, volumen o abrir apps"));
+                return;
+            case Voz.CANCEL:
+                return;
+            default:
+                say(I18n.t("No entendí") + ": «" + c.heard + "»");
+        }
+    }
+
+    /** «Pon Diomedes Díaz»: lo busca y lo reproduce la app de música (Spotify, YouTube Music, Deezer… lo aceptan). */
+    private void playFromSearch(String q) {
+        String saved = prefs.getString("music_app", null);
+        ComponentName cn = saved != null ? ComponentName.unflattenFromString(saved) : null;
+        String pkg = cn != null ? cn.getPackageName() : firstInstalled(MUSIC_PKGS);
+        Intent it = new Intent("android.media.action.MEDIA_PLAY_FROM_SEARCH");
+        it.putExtra(android.app.SearchManager.QUERY, q);
+        it.putExtra("android.intent.extra.focus", "vnd.android.cursor.item/*");
+        it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (pkg != null) {
+            Intent p = new Intent(it).setPackage(pkg);
+            if (!getPackageManager().queryIntentActivities(p, 0).isEmpty()) {
+                try { startActivity(p); say(I18n.t("Buscando") + " " + q); return; } catch (Throwable ignored) { }
+            }
+        }
+        if (!getPackageManager().queryIntentActivities(it, 0).isEmpty()) {
+            try { startActivity(it); say(I18n.t("Buscando") + " " + q); return; } catch (Throwable ignored) { }
+        }
+        say("Tu app de música no deja buscar por voz. Prueba con Spotify o YouTube Music");
+    }
+
+    private void voiceNavSaved(String key, String label) {
+        Nav.Place p = Nav.savedPlace(this, key);
+        if (p == null) { say(I18n.t("Primero guarda") + " «" + I18n.t(label) + "» " + I18n.t("en Navegación")); return; }
+        if (!voiceUsesInternalNav()) { voiceExternalNav(p.lat + "," + p.lon, label); return; }
+        say(I18n.t("Vamos a") + " " + I18n.t(label));
+        startInternalNav(p);
+    }
+
+    /** Navegación integrada si está elegida (o si no hay ninguna app de mapas); si no, la app de mapas del usuario. */
+    private boolean voiceUsesInternalNav() {
+        String navPref = prefs.getString("nav_app", null);
+        if (prefs.getBoolean("map_live", true) && "internal".equals(navPref)) return true;
+        if (navPref != null && !"internal".equals(navPref)) return false;
+        return firstInstalled(NAV_PKGS) == null && prefs.getBoolean("map_live", true);
+    }
+
+    private void voiceExternalNav(String query, String spoken) {
+        String navPref = prefs.getString("nav_app", null);
+        ComponentName cn = navPref != null && !"internal".equals(navPref) ? ComponentName.unflattenFromString(navPref) : null;
+        String pkg = cn != null ? cn.getPackageName() : firstInstalled(NAV_PKGS);
+        Uri u = "com.google.android.apps.maps".equals(pkg) ? Uri.parse("google.navigation:q=" + Uri.encode(query))
+            : "com.waze".equals(pkg) ? Uri.parse("https://waze.com/ul?q=" + Uri.encode(query) + "&navigate=yes")
+            : Uri.parse("geo:0,0?q=" + Uri.encode(query));
+        Intent it = new Intent(Intent.ACTION_VIEW, u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (pkg != null) it.setPackage(pkg);
+        try {
+            startActivity(it);
+            say(I18n.t("Vamos a") + " " + spoken);
+        } catch (Throwable e) {
+            say("No pude abrir la app de mapas");
+        }
+    }
+
+    private void voiceNavTo(final String q) {
+        if (!voiceUsesInternalNav()) { voiceExternalNav(q, q); return; }
+        if (Double.isNaN(wLat) || Double.isNaN(wLon)) seedLastLocation();
+        say(I18n.t("Buscando") + " " + q);
+        Nav.search(this, q, wLat, wLon, useMph(), new Nav.SearchCb() {
+            public void onResult(List<Nav.Place> places, String error) {
+                if (isFinishing()) return;
+                if (places == null) { say(error != null ? error : "No se pudo buscar"); return; }
+                if (places.isEmpty()) { say(I18n.t("No encontré") + " " + q); return; }
+                if (places.size() == 1) {
+                    say(I18n.t("Vamos a") + " " + places.get(0).name);
+                    startInternalNav(places.get(0));
+                    return;
+                }
+                Nav.speakAlways(Main.this, I18n.t("Elige el lugar"));
+                showSearchResults(I18n.t("Resultados") + ": " + q, places, false, false);
+            }
+        });
+    }
+
+    /** «Abre …»: primero las funciones de StradaOS, luego la app instalada que más se parezca. */
+    private void voiceOpen(String what) {
+        String n = Voz.norm(what);
+        String[][] fns = {
+            {"ajustes|configuracion|ajustes de stradaos|engranaje", "settings_app"}, {"android auto", "aa"}, {"carplay|car play", "carplay"},
+            {"radio|la radio|emisora", "radio"}, {"bluetooth", "bt"}, {"camara|camara de reversa|reversa", "cam"},
+            {"musica|la musica|reproductor", "music"}, {"mapa|navegacion|gps|el mapa", "nav"}, {"archivos", "files"},
+            {"vehiculo|motor|obd|escaner|diagnostico", "obd"}, {"celular|telefono|pantalla del celular", "phone"},
+            {"apps|aplicaciones|cajon|todas las apps", "apps"}, {"navegador|internet|navegador web", "web"}};
+        for (String[] f : fns) {
+            if (n.matches(f[0])) {
+                if ("settings_app".equals(f[1])) openSettings(); else runFn(f[1]);
+                return;
+            }
+        }
+        try {
+            Intent q = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
+            List<ResolveInfo> all = getPackageManager().queryIntentActivities(q, 0);
+            ResolveInfo best = null;
+            int bestScore = 0;
+            for (ResolveInfo ri : all) {
+                if (getPackageName().equals(ri.activityInfo.packageName)) continue;
+                int sc = Voz.appScore(String.valueOf(ri.loadLabel(getPackageManager())), what);
+                if (sc > bestScore) { bestScore = sc; best = ri; }
+            }
+            if (best != null) {
+                launchComponent(new ComponentName(best.activityInfo.packageName, best.activityInfo.name));
+                return;
+            }
+        } catch (Throwable ignored) { }
+        say(I18n.t("No encontré la app") + " " + what);
+    }
+
+    /** Botón de micrófono flotante: toque = escuchar; arrastrar = moverlo (la posición se guarda). */
+    private void attachVoiceFab() {
+        if (root == null) return;
+        if (voiceFab != null) { root.removeView(voiceFab); voiceFab = null; }
+        if (!prefs.getBoolean("voice_fab", true) || root.getWidth() <= 0 || s <= 0) return;
+        final float d = 56 * s;
+        voiceFab = circleIcon("mic", 56, 30, RED);
+        voiceFab.setContentDescription(I18n.t("Comandos de voz"));
+        if (SDK >= 21) voiceFab.setElevation(8 * s);
+        voiceFab.setAlpha(0.92f);
+        final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) d, (int) d);
+        lp.gravity = Gravity.LEFT | Gravity.TOP;
+        final int W = root.getWidth(), H = root.getHeight();
+        float fx = prefs.getFloat("voice_fab_x", 0.5f), fy = prefs.getFloat("voice_fab_y", 0.04f);
+        lp.leftMargin = (int) Math.max(0, Math.min(W - d, fx * W - d / 2));
+        lp.topMargin = (int) Math.max(0, Math.min(H - d, fy * H));
+        voiceFab.setOnTouchListener(new View.OnTouchListener() {
+            float sx, sy; int ml, mt; boolean moved;
+            public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        sx = e.getRawX(); sy = e.getRawY(); ml = lp.leftMargin; mt = lp.topMargin; moved = false;
+                        v.setScaleX(0.92f); v.setScaleY(0.92f);
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        float dx = e.getRawX() - sx, dy = e.getRawY() - sy;
+                        if (!moved && Math.abs(dx) + Math.abs(dy) < 14 * s) return true;
+                        moved = true;
+                        lp.leftMargin = (int) Math.max(0, Math.min(W - d, ml + dx));
+                        lp.topMargin = (int) Math.max(0, Math.min(H - d, mt + dy));
+                        v.setLayoutParams(lp);
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                        v.setScaleX(1f); v.setScaleY(1f);
+                        if (moved) {
+                            prefs.edit().putFloat("voice_fab_x", (lp.leftMargin + d / 2) / W).putFloat("voice_fab_y", lp.topMargin / (float) H).apply();
+                        } else if (e.getActionMasked() == MotionEvent.ACTION_UP) {
+                            startVoice();
+                        }
+                        return true;
+                }
+                return false;
+            }
+        });
+        int at = settingsView != null && settingsView.getParent() == root ? root.indexOfChild(settingsView) : -1;
+        if (at >= 0) root.addView(voiceFab, at, lp);
+        else root.addView(voiceFab, lp);
+    }
+
+    /** Tecla de voz o de búsqueda (volante o control del radio) mientras se ve el inicio. */
+    @Override
+    public boolean onKeyUp(int keyCode, KeyEvent event) {
+        if ((keyCode == 231 /* KEYCODE_VOICE_ASSIST */ || keyCode == KeyEvent.KEYCODE_SEARCH) && prefs.getBoolean("voice_key", true)) {
+            startVoice();
+            return true;
+        }
+        return super.onKeyUp(keyCode, event);
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if ((keyCode == 231 || keyCode == KeyEvent.KEYCODE_SEARCH) && prefs.getBoolean("voice_key", true)) return true;
+        return super.onKeyDown(keyCode, event);
     }
 
     private void navigateSavedSlot(String key, String label) {
@@ -11734,6 +12026,7 @@ public class Main extends Activity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == REQ_VOICE) { voiceResult(res, data); return; }
         if (req == REQ_HOME) { homeResult(); return; }
         if (Canal.PLAY && (req == REQ_MAP_DOC || req == REQ_VIDEO_TREE)) {
             if (res == RESULT_OK && data != null && data.getData() != null) {
@@ -13685,6 +13978,26 @@ public class Main extends Activity {
             row(fa, it[1], null, "web".equals(it[0]) ? appLabel(it[0], "Automático") : shortcutLabel(it[0]), new Runnable() { public void run() { pickFor(it[0], it[1]); } });
         }
         row(fa, "Música Bluetooth", "La app que hace sonar el Bluetooth (se usa para pasar el sonido)", shortcutLabel("btaudio"), new Runnable() { public void run() { pickFor("btaudio", "Música Bluetooth"); } });
+        LinearLayout vz = section(body, "Comandos de voz");
+        toggle(vz, "Botón de micrófono en el inicio", "Tócalo y habla. Arrástralo para cambiarlo de lugar", prefs.getBoolean("voice_fab", true), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("voice_fab", i == 1).apply(); attachVoiceFab(); showSettings(settingsCat);
+        }});
+        toggle(vz, "Responder en voz alta", "StradaOS confirma lo que hizo («Vamos a Macayepos»)", prefs.getBoolean("voice_reply", true), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("voice_reply", i == 1).apply();
+        }});
+        toggle(vz, "Tecla de voz del volante", "Si el volante o el radio tienen botón de voz o búsqueda", prefs.getBoolean("voice_key", true), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("voice_key", i == 1).apply();
+        }});
+        toggle(vz, "Reconocer sin internet", "Si el equipo tiene el español descargado (Android 6+). Funciona en zonas sin señal", prefs.getBoolean("voice_offline", false), new IntCb() { public void on(int i) {
+            prefs.edit().putBoolean("voice_offline", i == 1).apply();
+        }});
+        row(vz, "Volver a centrar el botón", "Si quedó escondido detrás de algo", null, new Runnable() { public void run() {
+            prefs.edit().remove("voice_fab_x").remove("voice_fab_y").apply(); attachVoiceFab(); toast("Listo");
+        }});
+        row(vz, "Probar ahora", "También puedes poner «Comandos de voz» en un botón de la barra", null, new Runnable() { public void run() { startVoice(); } });
+        row(vz, "¿Qué puedo decir?", null, null, new Runnable() { public void run() {
+            new TB(Main.this, dlg()).setTitle("Comandos de voz").setMessage(Voz.HELP_TEXT).setPositiveButton("Entendido", null).show();
+        }});
         LinearLayout dw = section(body, "Cajón de apps");
         int nh = hiddenApps().size();
         row(dw, "Apps ocultas", "No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones", nh == 0 ? I18n.t("Ninguna") : String.valueOf(nh),

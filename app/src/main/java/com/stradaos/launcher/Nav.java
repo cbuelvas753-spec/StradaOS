@@ -2402,6 +2402,12 @@ public class Nav {
     public static void speakRaw(final Context c, final String text) {
         if (c == null || text == null || text.length() == 0) return;
         if (!c.getSharedPreferences("launcher", 0).getBoolean("nav_voice", true)) return;
+        speakAlways(c, text);
+    }
+
+    /** 2.48: como speakRaw pero sin mirar «Guía por voz» (respuestas a comandos de voz que el conductor pidió). */
+    public static void speakAlways(final Context c, final String text) {
+        if (c == null || text == null || text.length() == 0) return;
         final Context app = c.getApplicationContext();
         try {
             if (tts == null || !I18n.lang.equals(ttsLang)) {
