@@ -21,6 +21,8 @@ public class PlayerArt extends View {
     private final RectF box = new RectF();
     private Bitmap bitmap, placeholder;
     private float progress = -1f; // -1 = sin duración
+    /** Carátula por defecto: se muestra cuando la canción no trae carátula (o no suena nada). La elige Main al iniciar. */
+    static Bitmap defaultCover;
     /** Tema Aurora: carátula cuadrada con esquinas redondas y el avance alrededor, con la misma forma. */
     private boolean square;
     private final android.graphics.Path sqPath = new android.graphics.Path(), sqSeg = new android.graphics.Path();
@@ -31,6 +33,7 @@ public class PlayerArt extends View {
         super(c);
         s = scale;
         placeholder = placeholderIcon;
+        bitmap = defaultCover;
         ring.setStyle(Paint.Style.STROKE);
         ring.setColor(Main.BTN);
         ring.setStrokeWidth(4 * s);
@@ -132,7 +135,7 @@ public class PlayerArt extends View {
     }
 
     public void setArt(Bitmap b) {
-        bitmap = b;
+        bitmap = b != null && !b.isRecycled() ? b : defaultCover;
         invalidate();
     }
 

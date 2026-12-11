@@ -206,6 +206,7 @@ public class Main extends Activity {
         Msgs.listener = new Msgs.Listener() { public void onMessage(Msgs.Msg m) { incomingMessage(m); } };
         I18n.init(this, prefs);
         Mirage.init(this, prefs);
+        loadDefaultCover();
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
         lm = (LocationManager) getSystemService(LOCATION_SERVICE);
@@ -550,12 +551,18 @@ public class Main extends Activity {
 
     // ───────────────────────── pantalla en reposo (2.22, #27 / #28) ─────────────────────────
     // Tras X minutos sin tocar StradaOS, la pantalla se pone negra con la hora, la fecha y la velocidad.
-    // Viene apagada (idle_on). Un toque la quita (ese toque no llega a lo de abajo).
+    // Viene encendida (idle_on, a los 2 minutos). Un toque la quita (ese toque no llega a lo de abajo).
+    // Mientras se ve, el brillo de la pantalla baja casi al mínimo (idle_bright) y todo es blanco sobre negro, para que
+    // de noche no deslumbre. La hora se corre unos píxeles cada minuto para no marcar la pantalla.
 
     static final int[] IDLE_MIN = {1, 2, 5, 10, 15, 30};
     static final int[] IDLE_COLORS = {0xFFFFFFFF, 0, 0xFF9AA0A8, 0xFFFFB13B};   // 0 = color de acento
+    /** Brillo de la pantalla en reposo: Mínimo, Muy bajo, Bajo, Sin cambiar (-1). Y la opacidad del texto que lo acompaña. */
+    static final float[] IDLE_BRIGHT = {0.01f, 0.04f, 0.12f, -1f};
+    static final float[] IDLE_ALPHA = {0.55f, 0.7f, 0.85f, 1f};
     private FrameLayout idleView;
-    private TextView idleClock, idleDate, idleSpeedTv;
+    private LinearLayout idleBox;
+    private TextView idleClock, idleDate, idleSpeedTv, idleInfo;
     private Gauge idleGauge;
     private boolean idleSwallow;
 
@@ -563,7 +570,7 @@ public class Main extends Activity {
 
     private void idleReset() {
         h.removeCallbacks(idleRun);
-        if (prefs != null && prefs.getBoolean("idle_on", false))
+        if (prefs != null && prefs.getBoolean("idle_on", true))
             h.postDelayed(idleRun, prefs.getInt("idle_min", 2) * 60000L);
     }
 
@@ -611,8 +618,16 @@ public class Main extends Activity {
         idleDate.setGravity(Gravity.CENTER);
         idleDate.setAlpha(0.7f);
         idleDate.setPadding(0, (int) (10 * s), 0, 0);
+        idleInfo = tv("", 22 * f, col, false);
+        idleInfo.setGravity(Gravity.CENTER);
+        idleInfo.setAlpha(0.55f);
+        idleInfo.setSingleLine(true);
+        idleInfo.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        idleInfo.setMaxWidth((int) ((vertical ? 560 : 520) * s));
+        idleInfo.setPadding(0, (int) (14 * s), 0, 0);
         tc.addView(idleClock, new LinearLayout.LayoutParams(-2, -2));
         tc.addView(idleDate, new LinearLayout.LayoutParams(-2, -2));
+        tc.addView(idleInfo, new LinearLayout.LayoutParams(-2, -2));
         box.addView(tc, new LinearLayout.LayoutParams(-2, -2));
         if (speedOn) {
             View speed;
@@ -630,7 +645,7 @@ public class Main extends Activity {
                 speed = sv;
             } else {
                 idleGauge = new Gauge(this, s * f);
-                idleGauge.setColors(RED, col, (col & 0x00FFFFFF) | 0xB0000000);
+                idleGauge.setColors(col, col, (col & 0x00FFFFFF) | 0xB0000000);
                 idleGauge.setUnit(useMph());
                 idleGauge.setNumber(sp == 2);
                 speed = idleGauge;
@@ -642,7 +657,11 @@ public class Main extends Activity {
         }
         ov.addView(box, new FrameLayout.LayoutParams(-1, -1));
         idleView = ov;
+        idleBox = box;
+        int bi = Math.max(0, Math.min(IDLE_BRIGHT.length - 1, prefs.getInt("idle_bright", 0)));
+        box.setAlpha(IDLE_ALPHA[bi]);
         root.addView(ov, new FrameLayout.LayoutParams(-1, -1));
+        setIdleBrightness(IDLE_BRIGHT[bi]);
         updateIdleClock();
         setGps(lastOk, lastKmh);
     }
@@ -650,7 +669,39 @@ public class Main extends Activity {
     private void hideIdle() {
         if (idleView == null) return;
         try { root.removeView(idleView); } catch (Throwable ignored) { }
-        idleView = null; idleClock = idleDate = idleSpeedTv = null; idleGauge = null;
+        idleView = null; idleBox = null; idleClock = idleDate = idleSpeedTv = idleInfo = null; idleGauge = null;
+        setIdleBrightness(-1f);
+    }
+
+    /** Brillo solo de la ventana de StradaOS (0.01 = casi apagada; -1 = el de siempre). No cambia el ajuste del sistema. */
+    private void setIdleBrightness(float v) {
+        try {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            float want = v < 0 ? WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE : v;
+            if (lp.screenBrightness == want) return;
+            lp.screenBrightness = want;
+            getWindow().setAttributes(lp);
+        } catch (Throwable ignored) { }
+    }
+
+    /** Debajo de la fecha: la temperatura y la canción que suena, si las hay. */
+    private String idleInfoText() {
+        StringBuilder sb = new StringBuilder();
+        try {
+            if (weatherTv != null && weatherTv.getText() != null) {
+                String w = weatherTv.getText().toString().trim();
+                if (w.length() > 0 && w.length() < 12) sb.append(w);
+            }
+        } catch (Throwable ignored) { }
+        boolean playing = playingState != null ? playingState
+                : ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive();
+        if (playing && (curTitle != null || curArtist != null)) {
+            if (sb.length() > 0) sb.append("   ·   ");
+            sb.append("\u266A  ");
+            if (curTitle != null) sb.append(curTitle);
+            if (curArtist != null && curArtist.length() > 0) sb.append(curTitle != null ? " — " : "").append(curArtist);
+        }
+        return sb.toString();
     }
 
     private void updateIdleClock() {
@@ -661,6 +712,18 @@ public class Main extends Activity {
         idleClock.setText(I18n.sdf(h24 ? "HH:mm" : "h:mm").format(now));
         String d = I18n.sdf(I18n.datePattern()).format(now);
         idleDate.setText(d.substring(0, 1).toUpperCase(I18n.loc) + d.substring(1));
+        if (idleInfo != null) {
+            String info = idleInfoText();
+            idleInfo.setText(info);
+            idleInfo.setVisibility(info.length() > 0 ? View.VISIBLE : View.GONE);
+        }
+        if (idleBox != null) {   // se corre unos píxeles cada minuto (8 posiciones) para no dejar la hora marcada
+            int k = (int) ((now.getTime() / 60000L) % 8);
+            float r = 14 * s;
+            double a = k * Math.PI / 4;
+            idleBox.setTranslationX((float) (r * Math.cos(a)));
+            idleBox.setTranslationY((float) (r * Math.sin(a)));
+        }
     }
 
     /** Android 6+: respuesta a la solicitud de permisos. */
@@ -7361,6 +7424,103 @@ public class Main extends Activity {
         }}).start();
     }
 
+    // ───────────────────────── carátula por defecto ─────────────────────────
+    // Cuando la canción no trae carátula (o no suena nada), el reproductor muestra esta imagen en vez del ícono suelto.
+    // Por defecto es la de StradaOS (assets/cover/default.jpg); en Ajustes → Música se puede elegir una propia.
+
+    private File ownCoverFile() { return new File(getFilesDir(), "cover_default.jpg"); }
+
+    private void loadDefaultCover() {
+        Bitmap b = null;
+        try {
+            File own = ownCoverFile();
+            if (own.exists()) b = BitmapFactory.decodeFile(own.getAbsolutePath());
+        } catch (Throwable ignored) { }
+        if (b == null) {
+            try {
+                InputStream in = getAssets().open("cover/default.jpg");
+                b = BitmapFactory.decodeStream(in);
+                in.close();
+            } catch (Throwable ignored) { }
+        }
+        PlayerArt.defaultCover = b;
+    }
+
+    private void defaultCoverMenu() {
+        final boolean own = ownCoverFile().exists();
+        String[] opts = own ? new String[]{"Elegir otra imagen…", "Usar la de StradaOS"} : new String[]{"Elegir imagen…"};
+        new TB(this, dlg())
+            .setTitle("Carátula por defecto")
+            .setItems(opts, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (w == 1) {
+                    try { ownCoverFile().delete(); } catch (Throwable ignored) { }
+                    loadDefaultCover();
+                    rebuild();
+                    toast("Carátula de StradaOS");
+                    return;
+                }
+                pickDefaultCover();
+            }})
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    private void pickDefaultCover() {
+        new TB(this, dlg())
+            .setTitle("Elegir imagen…")
+            .setItems(new String[]{"Memoria / USB", "Galería"}, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                final ImageCb read = new ImageCb() { public void on(CarPhoto.Opener o) { saveDefaultCover(o); } };
+                if (w == 0 && Canal.PLAY && Store.saf()) pickImageDocument(REQ_ICON, read);
+                else if (w == 0) {
+                    findImages(8000, "Buscando imágenes…", new FilesCb() { public void on(List<File> found) {
+                        if (found.isEmpty()) { toast("No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download."); return; }
+                        float keep = s;
+                        s = uiS;
+                        try { imageList(found, read); } finally { s = keep; }
+                    }});
+                } else {
+                    try {
+                        Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                        i.setType("image/*");
+                        iconWait = read;
+                        startActivityForResult(Intent.createChooser(i, I18n.t("Elige la imagen")), REQ_ICON);
+                    } catch (Throwable e) { iconWait = null; toast("No se pudo abrir la imagen"); }
+                }
+            }})
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    /** Guarda la imagen elegida recortada al centro en cuadrado (640 px, JPEG) y la usa como carátula por defecto. */
+    private void saveDefaultCover(final CarPhoto.Opener o) {
+        final ProgressDialogLite pd = new ProgressDialogLite("Abriendo la imagen…");
+        new Thread(new Runnable() { public void run() {
+            boolean ok = false;
+            try {
+                Bitmap src = CarPhoto.decode(o);
+                if (src != null) {
+                    int side = Math.min(src.getWidth(), src.getHeight());
+                    Bitmap sq = Bitmap.createBitmap(src, (src.getWidth() - side) / 2, (src.getHeight() - side) / 2, side, side);
+                    Bitmap b = side > 640 ? Bitmap.createScaledBitmap(sq, 640, 640, true) : sq;
+                    java.io.FileOutputStream out = new java.io.FileOutputStream(ownCoverFile());
+                    ok = b.compress(Bitmap.CompressFormat.JPEG, 88, out);
+                    out.close();
+                    if (b != sq) b.recycle();
+                    if (sq != src) sq.recycle();
+                    src.recycle();
+                }
+            } catch (Throwable e) { Guard.log("Carátula por defecto: " + e); }
+            final boolean fok = ok;
+            runOnUiThread(new Runnable() { public void run() {
+                pd.dismiss();
+                if (!fok) { toast("No se pudo abrir la imagen"); return; }
+                loadDefaultCover();
+                rebuild();
+                toast("Carátula por defecto cambiada");
+            }});
+        }}).start();
+    }
+
     // ───────────────────────── tema premium «Sport Cockpit» (2.40, Bloque 26) ─────────────────────────
     // Horizontal: barra de arriba (Android Auto y CarPlay a la izquierda; Wi-Fi, Bluetooth y Ajustes a la derecha); la
     // barra de apps a la izquierda (de fábrica), a la derecha o abajo; el tablero en píldora y debajo el reproductor y
@@ -13986,10 +14146,10 @@ public class Main extends Activity {
 
     /** Pantalla en reposo (2.22). Desde la 2.42 está en Sistema. */
     private void secIdle(LinearLayout body) {
-        // 2.22: pantalla en reposo (#27, #28), apagada por defecto
+        // 2.22: pantalla en reposo (#27, #28); encendida por defecto en esta versión
         LinearLayout idl = section(body, "Pantalla en reposo");
-        final boolean idleOn = prefs.getBoolean("idle_on", false);
-        toggle(idl, "Pantalla en reposo", "Si no tocas la pantalla un rato, se pone negra con la hora, la fecha y la velocidad. Un toque la quita",
+        final boolean idleOn = prefs.getBoolean("idle_on", true);
+        toggle(idl, "Pantalla en reposo", "Si no tocas la pantalla un rato, se pone negra con la hora, la fecha y la velocidad en blanco, con el brillo muy bajo. Un toque la quita",
             idleOn, new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("idle_on", i == 1).apply(); idleReset(); showSettings(settingsCat);
             }});
@@ -14006,6 +14166,10 @@ public class Main extends Activity {
             choice(idl, "Velocidad", "Con el diseño de velocímetro que prefieras", new String[]{"Digital", "Analógico", "Mixto", "Sin velocidad"},
                 prefs.getInt("idle_speed", prefs.getInt("speedo", 0)), new IntCb() { public void on(int i) {
                     prefs.edit().putInt("idle_speed", i).apply(); showSettings(settingsCat);
+                }});
+            choice(idl, "Brillo", "Qué tanto baja la luz de la pantalla mientras está en reposo",
+                new String[]{"Mínimo", "Muy bajo", "Bajo", "Sin cambiar"}, prefs.getInt("idle_bright", 0), new IntCb() { public void on(int i) {
+                    prefs.edit().putInt("idle_bright", i).apply(); showSettings(settingsCat);
                 }});
             segmented(idl, "Tamaño", null, new String[]{"Normal", "Grande", "Muy grande"}, prefs.getInt("idle_size", 0), new IntCb() { public void on(int i) {
                 prefs.edit().putInt("idle_size", i).apply(); showSettings(settingsCat);
@@ -14947,6 +15111,8 @@ public class Main extends Activity {
                 coverArt = null;
                 toast("Carátulas borradas");
             }});
+        row(c, "Carátula por defecto", "La imagen que se ve cuando la canción no trae carátula", ownCoverFile().exists() ? "Propia" : "StradaOS",
+            new Runnable() { public void run() { defaultCoverMenu(); } });
         row(c, "Diagnóstico del reproductor", "Fuente activa, lector de notificaciones y Bluetooth", null, new Runnable() { public void run() { showPlayerDiag(); } });
         row(c, "Exportar la app de Bluetooth de fábrica", "Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB",
             null, new Runnable() { public void run() { btExport(); } });
