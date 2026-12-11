@@ -3229,7 +3229,7 @@ public class Main extends Activity {
         }
         // fondo decorativo mientras no hay GPS; encima, el mapa en vivo (Faro: sin dibujo de relleno, el área queda limpia)
         if (!(premium && Prem.faroFam())) card.addView(new MapView(this, s, 20 * s), new FrameLayout.LayoutParams(-1, -1));
-        if (!prefs.getBoolean("map_live", true)) { liveMap = null; seedLastLocation(); buildAaCardRest(card); startCenterPager(); return; }
+        if (!prefs.getBoolean("map_live", true)) { liveMap = null; seedLastLocation(); buildAaCardRest(card); addNavBanner(card); startCenterPager(); return; }
         liveMap = new LiveMapView(this, s, 20 * s);
         card.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
         // Aurora: esquinas redondas de verdad sobre el fondo y el mapa un poco translúcido
@@ -3255,7 +3255,79 @@ public class Main extends Activity {
         seedLastLocation();
 
         buildAaCardRest(card);
+        addNavBanner(card);
         startCenterPager();
+    }
+
+    // ───────────────────────── indicaciones de Waze sobre el mapa ─────────────────────────
+    // Mientras Waze (u otra app de mapas) navega detrás, su siguiente maniobra se ve arriba del mapa de la pantalla
+    // principal (NavNotif). Tocar el aviso vuelve a Waze.
+
+    private LinearLayout navBanner;
+    private ImageView navIcon;
+    private TextView navTitle, navText, navSub;
+
+    private void addNavBanner(FrameLayout card) {
+        navBanner = null;
+        if (SDK < 18 || !NavNotif.enabled(this)) return;
+        LinearLayout b = new LinearLayout(this);
+        b.setOrientation(LinearLayout.HORIZONTAL);
+        b.setGravity(Gravity.CENTER_VERTICAL);
+        int pd = (int) (12 * s);
+        b.setPadding(pd, pd, (int) (16 * s), pd);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0xEE0E1013);
+        bg.setCornerRadius(16 * s);
+        bg.setStroke(Math.max(1, (int) s), 0x33FFFFFF);
+        b.setBackground(bg);
+        navIcon = new ImageView(this);
+        navIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams((int) (54 * s), (int) (54 * s));
+        ilp.rightMargin = (int) (12 * s);
+        b.addView(navIcon, ilp);
+        LinearLayout tx = new LinearLayout(this);
+        tx.setOrientation(LinearLayout.VERTICAL);
+        navTitle = tv("", 20, 0xFFFFFFFF, true);
+        navText = tv("", 15, 0xFFD0D3D8, false);
+        navSub = tv("", 12, RED, true);
+        for (TextView t : new TextView[]{navTitle, navText, navSub}) {
+            t.setSingleLine(true);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            tx.addView(t, new LinearLayout.LayoutParams(-2, -2));
+        }
+        b.addView(tx, new LinearLayout.LayoutParams(-2, -2));
+        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openNavFromBanner(); } });
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT);
+        lp.leftMargin = lp.topMargin = (int) (16 * s);
+        lp.rightMargin = (int) (16 * s);
+        b.setVisibility(View.GONE);
+        card.addView(b, lp);
+        navBanner = b;
+        NavNotif.listener = new NavNotif.Listener() { public void onChanged(NavNotif.State st) { showNavState(st); } };
+        showNavState(NavNotif.current);
+    }
+
+    private void showNavState(NavNotif.State st) {
+        if (navBanner == null) return;
+        if (st == null) { navBanner.setVisibility(View.GONE); return; }
+        if (st.icon != null && !st.icon.isRecycled()) { navIcon.setImageBitmap(st.icon); navIcon.setVisibility(View.VISIBLE); }
+        else navIcon.setVisibility(View.GONE);
+        navTitle.setText(st.title != null ? st.title : st.app);
+        navText.setText(st.text != null ? st.text : "");
+        navText.setVisibility(st.text != null ? View.VISIBLE : View.GONE);
+        String sub = st.sub != null ? st.app + "  ·  " + st.sub : st.app;
+        navSub.setText(sub.toUpperCase(I18n.loc));
+        navBanner.setVisibility(View.VISIBLE);
+    }
+
+    private void openNavFromBanner() {
+        NavNotif.State st = NavNotif.current;
+        if (st == null) return;
+        try { if (st.open != null) { st.open.send(); return; } } catch (Throwable ignored) { }
+        try {
+            Intent i = getPackageManager().getLaunchIntentForPackage(st.pkg);
+            if (i != null) startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Throwable e) { toast("No se pudo abrir " + st.app); }
     }
 
     /** Deja el carrusel en la página de la última vez (el video solo se activa si se ve). */
@@ -14553,6 +14625,10 @@ public class Main extends Activity {
         toggle(ml, "Mapa en vivo", "Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando", prefs.getBoolean("map_live", true), new IntCb() { public void on(int i) {
             prefs.edit().putBoolean("map_live", i == 1).apply(); rebuild(); showSettings(settingsCat);
         }});
+        if (SDK >= 18) toggle(nv, "Indicaciones de Waze sobre el mapa", "Mientras Waze, Maps u otra app navega detrás, su siguiente giro, la distancia y la llegada se ven arriba del mapa de la pantalla principal. Usa el acceso a notificaciones",
+            NavNotif.enabled(this), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("nav_banner", i == 1).apply(); rebuild(); showSettings(settingsCat);
+            }});
         row(nv, "App de navegación preferida", "Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)", autoLabel("nav_app", NAV_PKGS, "Toca para elegir"),
             new Runnable() { public void run() { pickFor("nav_app", "Navegación"); } });
         final boolean navIn = "internal".equals(prefs.getString("nav_app", null));
