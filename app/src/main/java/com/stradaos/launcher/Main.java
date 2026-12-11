@@ -207,6 +207,10 @@ public class Main extends Activity {
         I18n.init(this, prefs);
         Mirage.init(this, prefs);
         loadDefaultCover();
+        if (!prefs.getBoolean("suv_gris_set", false)) {   // la primera vez: la SUV gris de StradaOS como foto del vehículo
+            prefs.edit().putBoolean("suv_gris_set", true).apply();
+            if (CarPhoto.load(this) == null) useBuiltInSuv();
+        }
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
         lm = (LocationManager) getSystemService(LOCATION_SERVICE);
@@ -7428,6 +7432,20 @@ public class Main extends Activity {
     // Cuando la canción no trae carátula (o no suena nada), el reproductor muestra esta imagen en vez del ícono suelto.
     // Por defecto es la de StradaOS (assets/cover/default.jpg); en Ajustes → Música se puede elegir una propia.
 
+    /** Copia la ilustración de la SUV gris (assets/car/suv_gris.png) como foto del vehículo. */
+    private boolean useBuiltInSuv() {
+        try {
+            InputStream in = getAssets().open("car/suv_gris.png");
+            java.io.FileOutputStream out = new java.io.FileOutputStream(new File(getFilesDir(), CarPhoto.FILE));
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            out.close();
+            in.close();
+            return true;
+        } catch (Throwable e) { Guard.log("SUV gris: " + e); return false; }
+    }
+
     private File ownCoverFile() { return new File(getFilesDir(), "cover_default.jpg"); }
 
     private void loadDefaultCover() {
@@ -12410,12 +12428,14 @@ public class Main extends Activity {
 
     private void photoMenu() {
         final boolean has = CarPhoto.load(this) != null;
-        String[] opts = has ? new String[]{"Elegir otra foto", "Quitar la foto"} : new String[]{"Elegir foto"};
+        String[] opts = has ? new String[]{"Elegir otra foto", "Quitar la foto", "Usar la SUV gris de StradaOS"}
+                : new String[]{"Elegir foto", "Usar la SUV gris de StradaOS"};
         new TB(this, dlg())
             .setTitle("Foto del vehículo")
             .setItems(opts, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     if (w == 0) pickPhoto();
+                    else if (w == (has ? 2 : 1)) { if (useBuiltInSuv()) rebuild(); else toast("No se pudo poner la imagen"); }
                     else { CarPhoto.delete(Main.this); rebuild(); }
                 }
             }).show();
