@@ -3363,7 +3363,7 @@ public class Main extends Activity {
         } catch (Throwable e) { return true; }
     }
 
-    private boolean tripOn() { return prefs.getBoolean("trip_on", false); }
+    private boolean tripOn() { Trip.dir = prefs.getInt("trip_dir", 0); return prefs.getBoolean("trip_on", false); }
 
     private void addTripChip(FrameLayout card) {
         tripChip = null;
@@ -3408,7 +3408,7 @@ public class Main extends Activity {
                 e.apply();
             }
             if (v > 3) prefs.edit().putInt("trip_stopped", 0).apply();
-            if (!Double.isNaN(wLat) && Trip.dist(wLat, wLon, Trip.DEST_LAT, Trip.DEST_LON) < 3) { tripArrived(); return; }
+            if (!Double.isNaN(wLat) && Trip.dist(wLat, wLon, Trip.destLat(), Trip.destLon()) < 3) { tripArrived(); return; }
             // sin internet (tramos de montaña): Waze deja de actualizar; el mapa de StradaOS sigue con el mapa descargado
             boolean online = hasInternet();
             if (!online && tripOnline) say(prefs.getString("map_file", "").length() > 0
@@ -3419,19 +3419,19 @@ public class Main extends Activity {
         }
         int next = Trip.nextIndex(wLat, wLon);
         if (minuteTick && next >= 0 && next != tripLastNext && tripLastNext != -2) {
-            Trip.P np = Trip.ROUTE[next];
+            Trip.P np = Trip.route()[next];
             if (np.toll != null) say("Próximo peaje: " + np.toll + (np.tollCop > 0 ? ", " + Trip.cop(np.tollCop) : "") + ". Ten el efectivo a mano.");
             else if (np.note != null && next > 0) say(np.name + ": " + np.note);
         }
         tripLastNext = next;
         if (tripChip == null) return;
-        StringBuilder sb = new StringBuilder(Trip.DEST_NAME.toUpperCase(I18n.loc));
+        StringBuilder sb = new StringBuilder(Trip.destName().toUpperCase(I18n.loc));
         int left = Trip.kmLeft(wLat, wLon, next);
         if (left >= 0) sb.append("  ·  faltan ≈ ").append(left).append(" km");
         else sb.append("  ·  ").append(Trip.totalKm()).append(" km");
         int nt = Trip.nextToll(next < 0 ? 0 : next);
         if (nt >= 0) {
-            Trip.P tp = Trip.ROUTE[nt];
+            Trip.P tp = Trip.route()[nt];
             sb.append("  ·  peaje ").append(tp.toll);
             if (tp.tollCop > 0) sb.append(" ").append(Trip.cop(tp.tollCop));
         }
@@ -3445,7 +3445,10 @@ public class Main extends Activity {
             .putInt("trip_stopped", 0).putLong("trip_start", System.currentTimeMillis()).apply();
         tripLastNext = -2;
         updateTrip(false);
-        say("Modo viaje a Marinilla activado. Te aviso los peajes y cada dos horas para descansar. Buen viaje.");
+        Trip.dir = prefs.getInt("trip_dir", 0);
+        int left = TRIP_CHECK.length - Integer.bitCount(prefs.getInt("trip_check", 0));
+        say("Modo viaje a " + Trip.destName() + " activado. Te aviso los peajes y cada dos horas para descansar."
+            + (left > 0 ? " Ojo: te faltan " + left + " cosas de la lista de chequeo." : "") + " Buen viaje.");
     }
 
     private void tripStop() {
@@ -3458,15 +3461,16 @@ public class Main extends Activity {
         long tot = start > 0 ? (System.currentTimeMillis() - start) / 60000 : 0;
         String total = tot >= 60 ? (tot / 60) + " horas y " + (tot % 60) + " minutos" : tot + " minutos";
         tripStop();
-        say("Llegaste a Marinilla. Viaje de " + total + ", con " + tripDriveText() + " manejando.");
+        prefs.edit().remove("trip_check").apply();   // para el próximo viaje
+        say("Llegaste a " + Trip.destName() + ". Viaje de " + total + ", con " + tripDriveText() + " manejando.");
     }
 
     private void tripWaze() {
         try {
-            Intent it = new Intent(Intent.ACTION_VIEW, Uri.parse("https://waze.com/ul?ll=" + Trip.DEST_LAT + "," + Trip.DEST_LON + "&navigate=yes"));
+            Intent it = new Intent(Intent.ACTION_VIEW, Uri.parse("https://waze.com/ul?ll=" + Trip.destLat() + "," + Trip.destLon() + "&navigate=yes"));
             if (getPackageManager().getLaunchIntentForPackage("com.waze") != null) it.setPackage("com.waze");
             startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } catch (Throwable e) { voiceExternalNav(Trip.DEST_QUERY, Trip.DEST_QUERY); }
+        } catch (Throwable e) { voiceExternalNav(Trip.destQuery(), Trip.destQuery()); }
     }
 
     private void tripMap() {
@@ -3485,6 +3489,7 @@ public class Main extends Activity {
     }
 
     private void showTripPanel0() {
+        Trip.dir = prefs.getInt("trip_dir", 0);
         final android.app.AlertDialog[] dref = new android.app.AlertDialog[1];
         android.widget.ScrollView sv = new android.widget.ScrollView(this);
         LinearLayout box = new LinearLayout(this);
@@ -3493,28 +3498,63 @@ public class Main extends Activity {
         box.setPadding(pd, (int) (8 * s), pd, pd);
         sv.addView(box);
         int dTxt = LIGHT ? 0xFF15171A : 0xFFFFFFFF, dMut = LIGHT ? 0xFF5A5F66 : 0xFFA0A5AD;
-        TextView sum = tv("Sincelejo → Marinilla  ·  ≈ " + Trip.totalKm() + " km  ·  ≈ 10 h con paradas", 17, dTxt, true);
+        // ida o regreso
+        LinearLayout seg = new LinearLayout(this);
+        seg.setOrientation(LinearLayout.HORIZONTAL);
+        String[] dirs = {"Ida: Sincelejo → Marinilla", "Regreso: Marinilla → Sincelejo"};
+        for (int i = 0; i < 2; i++) {
+            final int di = i;
+            TextView b = tv(dirs[i], 14, Trip.dir == i ? 0xFFFFFFFF : dTxt, Trip.dir == i);
+            b.setGravity(Gravity.CENTER);
+            b.setPadding((int) (8 * s), (int) (11 * s), (int) (8 * s), (int) (11 * s));
+            GradientDrawable g = new GradientDrawable();
+            g.setColor(Trip.dir == i ? RED : (LIGHT ? 0xFFE4E6EA : 0xFF2A2E35));
+            g.setCornerRadius(12 * s);
+            b.setBackground(g);
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                if (di == Trip.dir) return;
+                prefs.edit().putInt("trip_dir", di).apply();
+                Trip.dir = di;
+                tripLastNext = -2;
+                updateTrip(false);
+                if (dref[0] != null) dref[0].dismiss();
+                showTripPanel();
+            }});
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+            if (i == 0) lp.rightMargin = (int) (6 * s);
+            seg.addView(b, lp);
+        }
+        box.addView(seg, new LinearLayout.LayoutParams(-1, -2));
+        TextView sum = tv(Trip.originName() + " → " + Trip.destName() + "  ·  ≈ " + Trip.totalKm() + " km  ·  ≈ 10 h con paradas", 17, dTxt, true);
+        sum.setPadding(0, (int) (12 * s), 0, 0);
         box.addView(sum);
         TextView sum2 = tv(Trip.tollCount() + " peajes  ·  ≈ " + Trip.cop(Trip.tollsKnown()) + " (categoría I, tarifas 2026) + Copacabana", 14, dMut, false);
         sum2.setPadding(0, (int) (4 * s), 0, (int) (12 * s));
         box.addView(sum2);
+        int done = Integer.bitCount(prefs.getInt("trip_check", 0)), all = TRIP_CHECK.length;
         String[][] btns = {
             {tripOn() ? "Terminar el modo viaje" : "Empezar el modo viaje", "go"},
+            {"Lista de chequeo antes de salir  (" + done + "/" + all + ")", "check"},
+            {"Clima en la ruta", "wx"},
             {"Abrir la ruta en Waze", "waze"},
-            {"Descargar el mapa de Colombia (sin internet)", "map"}};
+            {"Descargar el mapa de Colombia (sin internet)", "map"},
+            {"Emergencia en la vía", "sos"}};
         for (final String[] bt : btns) {
             TextView b = tv(bt[0], 16, 0xFFFFFFFF, true);
             b.setGravity(Gravity.CENTER);
             b.setPadding(pd, (int) (14 * s), pd, (int) (14 * s));
             GradientDrawable g = new GradientDrawable();
-            g.setColor("go".equals(bt[1]) ? RED : 0xFF2A2E35);
+            g.setColor("go".equals(bt[1]) ? RED : "sos".equals(bt[1]) ? 0xFFB3261E : 0xFF2A2E35);
             g.setCornerRadius(12 * s);
             b.setBackground(g);
             b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-                if ("go".equals(bt[1])) { if (tripOn()) tripStop(); else tripStart(); }
-                else if ("waze".equals(bt[1])) tripWaze();
-                else tripMap();
                 if (dref[0] != null) dref[0].dismiss();
+                if ("go".equals(bt[1])) { if (tripOn()) tripStop(); else tripStart(); }
+                else if ("check".equals(bt[1])) showTripChecklist();
+                else if ("wx".equals(bt[1])) showTripWeather();
+                else if ("waze".equals(bt[1])) tripWaze();
+                else if ("map".equals(bt[1])) tripMap();
+                else showEmergency();
             }});
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
             lp.bottomMargin = (int) (8 * s);
@@ -3524,8 +3564,9 @@ public class Main extends Activity {
         TextView h = tv("La ruta", 15, RED, true);
         h.setPadding(0, (int) (10 * s), 0, (int) (4 * s));
         box.addView(h);
-        for (int i = 0; i < Trip.ROUTE.length; i++) {
-            Trip.P rp = Trip.ROUTE[i];
+        Trip.P[] route = Trip.route();
+        for (int i = 0; i < route.length; i++) {
+            Trip.P rp = route[i];
             StringBuilder line = new StringBuilder();
             line.append(i == next ? "▶ " : "•  ").append(rp.name).append("  ·  km ").append(rp.km);
             if (rp.toll != null) line.append("\n     Peaje ").append(rp.toll).append(rp.tollCop > 0 ? "  " + Trip.cop(rp.tollCop) : "  (tarifa por confirmar)");
@@ -3535,12 +3576,126 @@ public class Main extends Activity {
             box.addView(t);
         }
         TextView tips = tv("Consejos: sal temprano para pasar la montaña (Valdivia–Yarumal–Santa Rosa) de día; lleva efectivo para los peajes; "
-            + "en la bajada a Don Matías usa el freno de motor; revisa el estado de las vías en las redes de Invías y de la Gobernación de Antioquia antes de salir. "
+            + "en las bajadas largas usa el freno de motor; revisa el estado de las vías en las redes de Invías y de la Gobernación de Antioquia antes de salir. "
             + "Las distancias y tarifas son aproximadas.", 13, dMut, false);
         tips.setPadding(0, (int) (12 * s), 0, 0);
         box.addView(tips);
-        dref[0] = new TB(this, dlg()).setTitle("Viaje a Marinilla").setView(sv).setNegativeButton("Cerrar", null).show();
+        dref[0] = new TB(this, dlg()).setTitle("Viaje " + Trip.originName() + " → " + Trip.destName()).setView(sv).setNegativeButton("Cerrar", null).show();
     }
+
+    // ── lista de chequeo antes de salir (se guarda marcada; se borra al terminar un viaje) ──
+    static final String[] TRIP_CHECK = {
+        "Llantas con buena presión y la de repuesto inflada", "Aceite y agua del radiador en su nivel", "Frenos y luces funcionando",
+        "SOAT y revisión técnico-mecánica vigentes", "Licencia de conducción y tarjeta de propiedad", "Kit de carretera completo (gato, cruceta, conos, extintor)",
+        "Botiquín", "Efectivo para los peajes", "Tanque lleno", "Celular cargado y cargador del carro",
+        "Mapa de Colombia descargado en StradaOS", "Revisar el estado de las vías (Invías / Gobernación)"};
+
+    private void showTripChecklist() {
+        final int[] mask = {prefs.getInt("trip_check", 0)};
+        boolean[] on = new boolean[TRIP_CHECK.length];
+        String[] items = new String[TRIP_CHECK.length];
+        for (int i = 0; i < on.length; i++) { on[i] = (mask[0] & (1 << i)) != 0; items[i] = I18n.t(TRIP_CHECK[i]); }
+        new android.app.AlertDialog.Builder(this, dlg())
+            .setTitle(I18n.t("Lista de chequeo antes de salir"))
+            .setMultiChoiceItems(items, on, new DialogInterface.OnMultiChoiceClickListener() {
+                public void onClick(DialogInterface d, int w, boolean c) {
+                    mask[0] = c ? mask[0] | (1 << w) : mask[0] & ~(1 << w);
+                    prefs.edit().putInt("trip_check", mask[0]).apply();
+                }})
+            .setPositiveButton(I18n.t("Listo"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                int left = TRIP_CHECK.length - Integer.bitCount(mask[0]);
+                toast(left == 0 ? "Todo listo para el viaje" : "Faltan " + left + " cosas por revisar");
+                showTripPanel();
+            }})
+            .show();
+    }
+
+    // ── emergencia: dónde estás (para dictarlo) y llamar ──
+    private void showEmergency() {
+        String where;
+        int next = Trip.nextIndex(wLat, wLon);
+        if (Double.isNaN(wLat)) where = I18n.t("Sin ubicación del GPS todavía.");
+        else {
+            where = String.format(java.util.Locale.US, "%.5f, %.5f", wLat, wLon);
+            if (next >= 0) {
+                Trip.P np = Trip.route()[next];
+                int km = (int) Math.round(Trip.dist(wLat, wLon, np.lat, np.lon));
+                where += "\n" + I18n.t("Cerca de") + ": " + np.name + " (≈ " + km + " km)" + "\n" + I18n.t("Vía") + ": Ruta 25 / Troncal de Occidente";
+            }
+        }
+        final String[][] nums = {{"123", "Emergencias (policía, ambulancia, bomberos)"}, {"#767", "Policía de Carreteras / estado de las vías"},
+            {"132", "Cruz Roja"}};
+        String[] items = new String[nums.length + 1];
+        for (int i = 0; i < nums.length; i++) items[i] = "Llamar al " + nums[i][0] + "  ·  " + I18n.t(nums[i][1]);
+        items[nums.length] = I18n.t("Enviar mi ubicación por WhatsApp");
+        final String fWhere = where;
+        new TB(this, dlg()).setTitle(I18n.t("Emergencia en la vía") + "\n" + where)
+            .setItems(items, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (w < nums.length) {
+                    try { startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(nums[w][0]))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                    catch (Throwable e) { toast("Esta pantalla no puede llamar: marca " + nums[w][0] + " desde el celular"); }
+                    return;
+                }
+                String msg = "Estoy en la vía. Mi ubicación: https://maps.google.com/?q=" + (Double.isNaN(wLat) ? "" : wLat + "," + wLon) + "\n" + fWhere;
+                Intent it = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg);
+                if (getPackageManager().getLaunchIntentForPackage("com.whatsapp") != null) it.setPackage("com.whatsapp");
+                try { startActivity(Intent.createChooser(it, I18n.t("Enviar ubicación")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                catch (Throwable e) { toast("No hay una app para enviar el mensaje en esta pantalla"); }
+            }})
+            .setNegativeButton("Cerrar", null).show();
+    }
+
+    // ── clima en la ruta: lluvia y estado del cielo en cada punto clave a la hora en que pasarías (si sales ahora) ──
+    private void showTripWeather() {
+        final ProgressDialogLite pd = new ProgressDialogLite("Consultando el clima de la ruta…");
+        final Trip.P[] route = Trip.route();
+        final int[] idx = Trip.dir == 0 ? new int[]{0, 3, 6, 8, 9, 10, 14, 16} : new int[]{0, 2, 6, 7, 8, 10, 13, 16};
+        final int start = Math.max(0, Trip.nextIndex(wLat, wLon));
+        new Thread(new Runnable() { public void run() {
+            String out;
+            try {
+                StringBuilder la = new StringBuilder(), lo = new StringBuilder();
+                for (int k = 0; k < idx.length; k++) {
+                    if (k > 0) { la.append(','); lo.append(','); }
+                    la.append(String.format(java.util.Locale.US, "%.3f", route[idx[k]].lat));
+                    lo.append(String.format(java.util.Locale.US, "%.3f", route[idx[k]].lon));
+                }
+                String body = new String(Net.get("https://api.open-meteo.com/v1/forecast?latitude=" + la + "&longitude=" + lo
+                    + "&hourly=weather_code,precipitation_probability&forecast_days=2&timezone=America%2FBogota", 15000), "UTF-8");
+                org.json.JSONArray arr = body.trim().startsWith("[") ? new org.json.JSONArray(body) : new org.json.JSONArray().put(new org.json.JSONObject(body));
+                StringBuilder sb = new StringBuilder(I18n.t("Si sales ahora (≈ 55 km/h de promedio con paradas):") + "\n\n");
+                Calendar now = Calendar.getInstance();
+                int baseKm = route[start].km;
+                for (int k = 0; k < idx.length && k < arr.length(); k++) {
+                    Trip.P rp = route[idx[k]];
+                    if (rp.km < baseKm) continue;
+                    double hrs = (rp.km - baseKm) / 55.0;
+                    Calendar at = (Calendar) now.clone();
+                    at.add(Calendar.MINUTE, (int) Math.round(hrs * 60));
+                    int hi = (int) Math.min(47, Math.round(hrs) + now.get(Calendar.HOUR_OF_DAY));
+                    org.json.JSONObject hr = arr.getJSONObject(k).getJSONObject("hourly");
+                    int code = hr.getJSONArray("weather_code").optInt(hi, -1);
+                    int rain = hr.getJSONArray("precipitation_probability").optInt(hi, -1);
+                    sb.append(rp.name).append("  ·  ").append(I18n.sdf("h:mm a").format(at.getTime())).append("\n     ")
+                        .append(code >= 0 ? I18n.t(Weather.describe(code)) : "—")
+                        .append(rain >= 0 ? "  ·  " + I18n.t("lluvia") + " " + rain + " %" : "")
+                        .append(rain >= 60 || code >= 95 ? "  ⚠" : "").append("\n");
+                }
+                sb.append("\n").append(I18n.t("Pronóstico de Open-Meteo. Con ⚠ conviene manejar despacio o esperar a que pase."));
+                out = sb.toString();
+            } catch (Throwable e) {
+                out = I18n.t("No se pudo consultar el clima (¿hay internet?).") + "\n" + e.getMessage();
+            }
+            final String fOut = out;
+            runOnUiThread(new Runnable() { public void run() {
+                pd.dismiss();
+                new TB(Main.this, dlg()).setTitle("Clima en la ruta").setMessage(fOut)
+                    .setPositiveButton("Volver", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { showTripPanel(); } })
+                    .show();
+            }});
+        }}).start();
+    }
+
 
     private void openNavFromBanner() {
         NavNotif.State st = NavNotif.current;
@@ -14858,7 +15013,7 @@ public class Main extends Activity {
             NavNotif.enabled(this), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("nav_banner", i == 1).apply(); rebuild(); showSettings(settingsCat);
             }});
-        row(nv, "Viaje a Marinilla", "La ruta desde Sincelejo con peajes, paradas, aviso de descanso y el mapa de Colombia sin conexión",
+        row(nv, "Viaje a Marinilla (ida y regreso)", "Ruta con peajes y paradas, lista de chequeo, clima en la ruta, emergencia, aviso de descanso y mapa sin conexión",
             tripOn() ? "En curso" : null, new Runnable() { public void run() { showTripPanel(); } });
         final boolean aw = prefs.getBoolean("auto_waze", true);
         toggle(nv, "Abrir Waze al encender", "Arranca la ruta a Trabajo o a Casa (los favoritos guardados en Waze) y vuelve a StradaOS. Como mucho una vez cada 2 horas",
