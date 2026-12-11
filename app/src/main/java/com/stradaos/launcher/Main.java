@@ -674,7 +674,33 @@ public class Main extends Activity {
         if (idleView == null) return;
         try { root.removeView(idleView); } catch (Throwable ignored) { }
         idleView = null; idleBox = null; idleClock = idleDate = idleSpeedTv = idleInfo = null; idleGauge = null;
-        setIdleBrightness(-1f);
+        setIdleBrightness(nightBrightness());
+    }
+
+    // ── brillo de noche: entre el atardecer y el amanecer (con el GPS; sin ubicación, de 6 p. m. a 6 a. m.) la
+    // ventana de StradaOS baja a un tope de brillo. Si el brillo del sistema ya es menor, no se toca.
+    static final float[] NIGHT_BRIGHT = {-1f, 0.30f, 0.12f};   // Apagado, Bajo, Muy bajo
+
+    private boolean isNightNow() {
+        Calendar c = Calendar.getInstance();
+        int m = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
+        int a = 18 * 60, b = 6 * 60;
+        if (!Double.isNaN(sunLat)) { int[] sun = sunTimes(sunLat, sunLon, c); a = sun[1]; b = sun[0]; }
+        if (a == b) return false;
+        return a < b ? (m >= a && m < b) : (m >= a || m < b);
+    }
+
+    private float nightBrightness() {
+        if (prefs == null) return -1f;
+        float cap = NIGHT_BRIGHT[Math.max(0, Math.min(NIGHT_BRIGHT.length - 1, prefs.getInt("night_dim", 1)))];
+        if (cap < 0 || !isNightNow()) return -1f;
+        int sys = brightnessPct();
+        if (sys >= 0 && sys / 100f <= cap) return -1f;
+        return cap;
+    }
+
+    private void applyNightDim() {
+        if (idleView == null) setIdleBrightness(nightBrightness());
     }
 
     /** Brillo solo de la ventana de StradaOS (0.01 = casi apagada; -1 = el de siempre). No cambia el ajuste del sistema. */
@@ -11309,6 +11335,7 @@ public class Main extends Activity {
 
     private void updateClock() {
         updateIdleClock();
+        applyNightDim();
         if (timeTv == null) return;
         Date now = new Date();
         String fmt = prefs.getString("clock", "auto");
@@ -14272,6 +14299,11 @@ public class Main extends Activity {
                 }});
             row(idl, "Ver ahora", "Toca la pantalla para volver", null, new Runnable() { public void run() { showIdle(); } });
         }
+        LinearLayout nd = section(body, "Brillo de noche");
+        choice(nd, "Brillo de noche", "Del atardecer al amanecer (calculado con el GPS) StradaOS baja el brillo para no deslumbrar",
+            new String[]{"Apagado", "Bajo", "Muy bajo"}, prefs.getInt("night_dim", 1), new IntCb() { public void on(int i) {
+                prefs.edit().putInt("night_dim", i).apply(); applyNightDim(); showSettings(settingsCat);
+            }});
     }
 
     /** Ocultar la barra del sistema. Desde la 2.42 está en Sistema. */
@@ -14629,6 +14661,19 @@ public class Main extends Activity {
             NavNotif.enabled(this), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("nav_banner", i == 1).apply(); rebuild(); showSettings(settingsCat);
             }});
+        final boolean aw = prefs.getBoolean("auto_waze", true);
+        toggle(nv, "Abrir Waze al encender", "Arranca la ruta a Trabajo o a Casa (los favoritos guardados en Waze) y vuelve a StradaOS. Como mucho una vez cada 2 horas",
+            aw, new IntCb() { public void on(int i) { prefs.edit().putBoolean("auto_waze", i == 1).apply(); showSettings(settingsCat); }});
+        if (aw) {
+            choice(nv, "Destino", "«Según la hora»: antes de las 12 m. a Trabajo; desde las 12, a Casa", AUTO_WAZE_MODES,
+                prefs.getInt("auto_waze_mode", 0), new IntCb() { public void on(int i) {
+                    prefs.edit().putInt("auto_waze_mode", i).apply(); showSettings(settingsCat); }});
+            toggle(nv, "Volver a StradaOS", "A los pocos segundos regresa al inicio; Waze sigue guiando detrás",
+                prefs.getBoolean("auto_waze_back", true), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("auto_waze_back", i == 1).apply(); }});
+            row(nv, "Probar ahora", null, null, new Runnable() { public void run() {
+                prefs.edit().remove("auto_waze_at").apply(); runAutoWaze(300); }});
+        }
         row(nv, "App de navegación preferida", "Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)", autoLabel("nav_app", NAV_PKGS, "Toca para elegir"),
             new Runnable() { public void run() { pickFor("nav_app", "Navegación"); } });
         final boolean navIn = "internal".equals(prefs.getString("nav_app", null));
@@ -15643,6 +15688,48 @@ public class Main extends Activity {
         bootAppDone = true;
         if (SystemClock.elapsedRealtime() > 4 * 60000L) return;
         runBootApp(2000);
+        runAutoWaze(2000);
+    }
+
+    // ── al encender: Waze con la ruta a Trabajo o a Casa (sus favoritos), según la hora, y vuelta a StradaOS ──
+    // Antes de las 12 m. va a Trabajo y desde las 12 a Casa (o siempre al mismo, o solo abrir Waze). Después de unos
+    // segundos vuelve StradaOS y la indicación de Waze se ve sobre el mapa (NavNotif). Una vez cada 2 horas como mucho.
+
+    static final String[] AUTO_WAZE_MODES = {"Según la hora", "Siempre a Casa", "Siempre a Trabajo", "Solo abrir Waze"};
+
+    private void runAutoWaze(long delay) {
+        if (!prefs.getBoolean("auto_waze", true) || !prefs.getBoolean("setup_done", false)) return;
+        if (getPackageManager().getLaunchIntentForPackage("com.waze") == null) return;
+        long last = prefs.getLong("auto_waze_at", 0), now = System.currentTimeMillis();
+        if (now - last < 2 * 3600000L && now >= last) return;
+        if (prefs.getString("boot_app", "").length() > 0) delay += 6000;   // primero la app de siempre al encender
+        if (welcome != null) delay = Math.max(delay, welcome.remaining() + 400);
+        h.postDelayed(new Runnable() { public void run() {
+            if (isFinishing()) return;
+            prefs.edit().putLong("auto_waze_at", System.currentTimeMillis()).apply();
+            int mode = prefs.getInt("auto_waze_mode", 0);
+            String fav = mode == 1 ? "home" : mode == 2 ? "work" : mode == 3 ? null
+                : (Calendar.getInstance().get(Calendar.HOUR_OF_DAY) < 12 ? "work" : "home");
+            try {
+                Intent it = fav != null
+                    ? new Intent(Intent.ACTION_VIEW, Uri.parse("https://waze.com/ul?favorite=" + fav + "&navigate=yes"))
+                    : getPackageManager().getLaunchIntentForPackage("com.waze");
+                it.setPackage("com.waze");
+                startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (Throwable e) { Guard.log("Waze al encender: " + e); return; }
+            if (!prefs.getBoolean("auto_waze_back", true)) return;
+            h.postDelayed(new Runnable() { public void run() {
+                String top = topPackage();
+                if (top != null && !"com.waze".equals(top) && !top.equals(getPackageName())) return;   // abrió otra cosa
+                if (getPackageName().equals(top) && hasWindowFocus()) return;
+                try { ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).moveTaskToFront(getTaskId(), 0); }
+                catch (Throwable ignored) { }
+                try {
+                    startActivity(new Intent(Main.this, Main.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+                } catch (Throwable ignored) { }
+            }}, 9000);   // tiempo para que Waze arranque la ruta
+        }}, delay);
     }
 
     /**
@@ -15656,6 +15743,7 @@ public class Main extends Activity {
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) {
                 if (welcomeOn()) showWelcome(-1);
                 runBootApp(1500);
+                runAutoWaze(1500);
             }
             screenOffAt = 0;
         }
@@ -17919,7 +18007,7 @@ public class Main extends Activity {
             final String[] pr = DtcInfo.preset(this);
             LinearLayout c = section(body, "Proveedor");
             row(c, "Proveedor", null, I18n.t(pr[1]), new Runnable() { public void run() { d.pickProvider(); } });
-            row(c, "API key", "La tuya: cada consulta la cobra tu proveedor", ObdDialogs.mask(prefs.getString("ai_key", "")),
+            row(c, "API key", "La tuya: cada consulta la cobra tu proveedor", ObdDialogs.mask(SecureKey.get(this)),
                 new Runnable() { public void run() { d.askKey(); } });
             row(c, "Modelo", null, DtcInfo.model(this).length() > 0 ? DtcInfo.model(this) : I18n.t("elegir…"),
                 new Runnable() { public void run() { d.pickModel(); } });
@@ -17933,8 +18021,8 @@ public class Main extends Activity {
                 prefs.edit().putBoolean("obd_ai_vin", i == 1).apply(); showSettings(C_VEHICLE); }});
             LinearLayout t = section(body, "Probar");
             row(t, "Probar la IA", "Pregunta por un código de ejemplo", null, new Runnable() { public void run() { d.testAi(); } });
-            if (prefs.getString("ai_key", "").length() > 0) row(t, "Borrar la API key", null, null, new Runnable() { public void run() {
-                prefs.edit().remove("ai_key").apply(); showSettings(C_VEHICLE); }});
+            if (SecureKey.has(this)) row(t, "Borrar la API key", null, null, new Runnable() { public void run() {
+                SecureKey.remove(Main.this); showSettings(C_VEHICLE); }});
         } else if ("obd_adv".equals(sub)) {
             LinearLayout m = section(body, "Motor");
             row(m, "Cilindrada del motor", "Para calcular el consumo en motores sin sensor MAF",

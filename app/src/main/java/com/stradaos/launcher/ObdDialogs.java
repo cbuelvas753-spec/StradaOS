@@ -453,7 +453,7 @@ class ObdDialogs {
     void askKey() {
         String[] pr = DtcInfo.preset(a);
         askText(I18n.t("API key"), "", "anthropic".equals(pr[0]) ? "sk-ant-…" : "groq".equals(pr[0]) ? "gsk_…" : "sk-…", new TextCb() { public void on(String v) {
-            prefs.edit().putString("ai_key", v.trim()).apply(); done(); }});
+            SecureKey.put(a, v); done(); }});
     }
 
     void askUrl() {
@@ -473,7 +473,7 @@ class ObdDialogs {
                 d.dismiss();
                 // otro proveedor: el modelo y la key del anterior no sirven
                 if (!DtcInfo.PRESETS[w][0].equals(DtcInfo.preset(a)[0]))
-                    prefs.edit().putString("ai_preset", DtcInfo.PRESETS[w][0]).remove("ai_model").remove("ai_key").apply();
+                    prefs.edit().putString("ai_preset", DtcInfo.PRESETS[w][0]).remove("ai_model").apply(); SecureKey.remove(a);
                 done();
             }})
             .setNegativeButton(I18n.t("Cancelar"), null).show();

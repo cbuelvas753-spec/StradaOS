@@ -141,7 +141,7 @@ public class DtcInfo {
 
     static boolean aiReady(Context c) {
         SharedPreferences p = Obd.prefs(c);
-        return p.getString("ai_key", "").trim().length() > 0;
+        return SecureKey.has(c);
     }
 
     private static File cacheFile(Context c) { return new File(c.getFilesDir(), "obd_ai_cache.json"); }
@@ -323,7 +323,7 @@ public class DtcInfo {
     }
 
     private static void auth(Context c, HttpURLConnection h) {
-        String apiKey = Obd.prefs(c).getString("ai_key", "").trim();
+        String apiKey = SecureKey.get(c);
         if (anthropic(c)) {
             h.setRequestProperty("x-api-key", apiKey);
             h.setRequestProperty("anthropic-version", "2026-10-21");
