@@ -3255,7 +3255,7 @@ public class Main extends Activity {
         }
         // fondo decorativo mientras no hay GPS; encima, el mapa en vivo (Faro: sin dibujo de relleno, el área queda limpia)
         if (!(premium && Prem.faroFam())) card.addView(new MapView(this, s, 20 * s), new FrameLayout.LayoutParams(-1, -1));
-        if (!prefs.getBoolean("map_live", true)) { liveMap = null; seedLastLocation(); buildAaCardRest(card); addNavBanner(card); startCenterPager(); return; }
+        if (!prefs.getBoolean("map_live", true)) { liveMap = null; seedLastLocation(); buildAaCardRest(card); addNavBanner(card); addTripChip(card); startCenterPager(); return; }
         liveMap = new LiveMapView(this, s, 20 * s);
         card.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
         // Aurora: esquinas redondas de verdad sobre el fondo y el mapa un poco translúcido
@@ -3282,6 +3282,7 @@ public class Main extends Activity {
 
         buildAaCardRest(card);
         addNavBanner(card);
+        addTripChip(card);
         startCenterPager();
     }
 
@@ -3344,6 +3345,201 @@ public class Main extends Activity {
         String sub = st.sub != null ? st.app + "  ·  " + st.sub : st.app;
         navSub.setText(sub.toUpperCase(I18n.loc));
         navBanner.setVisibility(View.VISIBLE);
+    }
+
+    // ───────────────────────── viaje a Marinilla (modo viaje) ─────────────────────────
+    // Con el modo viaje activo, abajo del mapa se ve cuánto falta, el próximo peaje y el tiempo manejando; cada 2 horas
+    // de manejo avisa por voz que pares a descansar. Al llegar a Marinilla da el resumen y se apaga.
+
+    private TextView tripChip;
+    private int tripLastNext = -2;
+    private boolean tripOnline = true;
+
+    private boolean hasInternet() {
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            android.net.NetworkInfo ni = cm != null ? cm.getActiveNetworkInfo() : null;
+            return ni != null && ni.isConnected();
+        } catch (Throwable e) { return true; }
+    }
+
+    private boolean tripOn() { return prefs.getBoolean("trip_on", false); }
+
+    private void addTripChip(FrameLayout card) {
+        tripChip = null;
+        TextView t = tv("", 14, 0xFFFFFFFF, true);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        int ph = (int) (14 * s), pv = (int) (9 * s);
+        t.setPadding(ph, pv, ph, pv);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0xEE0E1013);
+        bg.setCornerRadius(14 * s);
+        bg.setStroke(Math.max(1, (int) (2 * s)), RED);
+        t.setBackground(bg);
+        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showTripPanel(); } });
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.LEFT);
+        lp.leftMargin = lp.bottomMargin = (int) (16 * s);
+        lp.rightMargin = (int) (16 * s);
+        card.addView(t, lp);
+        tripChip = t;
+        updateTrip(false);
+    }
+
+    private String tripDriveText() {
+        int m = prefs.getInt("trip_drive_min", 0);
+        return m >= 60 ? (m / 60) + " h " + (m % 60) + " min" : m + " min";
+    }
+
+    /** Cada minuto (y al armar la tarjeta): el texto de abajo del mapa, el aviso de descanso y la llegada. */
+    private void updateTrip(boolean minuteTick) {
+        if (!tripOn()) { if (tripChip != null) tripChip.setVisibility(View.GONE); return; }
+        if (minuteTick) {
+            float v = currentKmh();
+            if (!Float.isNaN(v) && v > 15) {
+                int m = prefs.getInt("trip_drive_min", 0) + 1, since = prefs.getInt("trip_since_rest", 0) + 1;
+                prefs.edit().putInt("trip_drive_min", m).putInt("trip_since_rest", since).apply();
+                if (since >= 120 && since % 15 == 0)   // a las 2 h y, si no para, cada 15 min
+                    say("Llevas " + (since / 60) + " horas manejando sin descansar. Busca dónde parar a estirarte y tomar algo.");
+            } else if (!Float.isNaN(v) && v < 3) {
+                int stop = prefs.getInt("trip_stopped", 0) + 1;
+                SharedPreferences.Editor e = prefs.edit().putInt("trip_stopped", stop);
+                if (stop >= 10) e.putInt("trip_since_rest", 0);   // 10 min parado cuenta como descanso
+                e.apply();
+            }
+            if (v > 3) prefs.edit().putInt("trip_stopped", 0).apply();
+            if (!Double.isNaN(wLat) && Trip.dist(wLat, wLon, Trip.DEST_LAT, Trip.DEST_LON) < 3) { tripArrived(); return; }
+            // sin internet (tramos de montaña): Waze deja de actualizar; el mapa de StradaOS sigue con el mapa descargado
+            boolean online = hasInternet();
+            if (!online && tripOnline) say(prefs.getString("map_file", "").length() > 0
+                ? "Sin señal de internet. Waze puede quedarse quieto; el mapa de StradaOS sigue funcionando sin conexión."
+                : "Sin señal de internet. Waze puede quedarse quieto. Descarga el mapa de Colombia para no quedarte sin mapa.");
+            else if (online && !tripOnline) say("Volvió la señal de internet.");
+            tripOnline = online;
+        }
+        int next = Trip.nextIndex(wLat, wLon);
+        if (minuteTick && next >= 0 && next != tripLastNext && tripLastNext != -2) {
+            Trip.P np = Trip.ROUTE[next];
+            if (np.toll != null) say("Próximo peaje: " + np.toll + (np.tollCop > 0 ? ", " + Trip.cop(np.tollCop) : "") + ". Ten el efectivo a mano.");
+            else if (np.note != null && next > 0) say(np.name + ": " + np.note);
+        }
+        tripLastNext = next;
+        if (tripChip == null) return;
+        StringBuilder sb = new StringBuilder(Trip.DEST_NAME.toUpperCase(I18n.loc));
+        int left = Trip.kmLeft(wLat, wLon, next);
+        if (left >= 0) sb.append("  ·  faltan ≈ ").append(left).append(" km");
+        else sb.append("  ·  ").append(Trip.totalKm()).append(" km");
+        int nt = Trip.nextToll(next < 0 ? 0 : next);
+        if (nt >= 0) {
+            Trip.P tp = Trip.ROUTE[nt];
+            sb.append("  ·  peaje ").append(tp.toll);
+            if (tp.tollCop > 0) sb.append(" ").append(Trip.cop(tp.tollCop));
+        }
+        sb.append("  ·  ").append(tripDriveText());
+        tripChip.setText(sb.toString());
+        tripChip.setVisibility(View.VISIBLE);
+    }
+
+    private void tripStart() {
+        prefs.edit().putBoolean("trip_on", true).putInt("trip_drive_min", 0).putInt("trip_since_rest", 0)
+            .putInt("trip_stopped", 0).putLong("trip_start", System.currentTimeMillis()).apply();
+        tripLastNext = -2;
+        updateTrip(false);
+        say("Modo viaje a Marinilla activado. Te aviso los peajes y cada dos horas para descansar. Buen viaje.");
+    }
+
+    private void tripStop() {
+        prefs.edit().putBoolean("trip_on", false).apply();
+        updateTrip(false);
+    }
+
+    private void tripArrived() {
+        long start = prefs.getLong("trip_start", 0);
+        long tot = start > 0 ? (System.currentTimeMillis() - start) / 60000 : 0;
+        String total = tot >= 60 ? (tot / 60) + " horas y " + (tot % 60) + " minutos" : tot + " minutos";
+        tripStop();
+        say("Llegaste a Marinilla. Viaje de " + total + ", con " + tripDriveText() + " manejando.");
+    }
+
+    private void tripWaze() {
+        try {
+            Intent it = new Intent(Intent.ACTION_VIEW, Uri.parse("https://waze.com/ul?ll=" + Trip.DEST_LAT + "," + Trip.DEST_LON + "&navigate=yes"));
+            if (getPackageManager().getLaunchIntentForPackage("com.waze") != null) it.setPackage("com.waze");
+            startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Throwable e) { voiceExternalNav(Trip.DEST_QUERY, Trip.DEST_QUERY); }
+    }
+
+    private void tripMap() {
+        if (MapDownload.running) { toast("Ya hay un mapa descargándose"); return; }
+        prefs.edit().putBoolean("map_dl_user_paused", false).apply();
+        MapDownload.start(this, "south-america/colombia.map", "Colombia");
+        toast("Descargando el mapa de Colombia… mejor con WiFi. Si se corta, sigue después");
+        try { refreshDownloadStatus(); } catch (Throwable ignored) { }
+    }
+
+    /** El plan del viaje: resumen, botones y la ruta punto por punto (con el próximo resaltado). */
+    private void showTripPanel() {
+        float keep = s;
+        s = uiS > 0 ? uiS : s;
+        try { showTripPanel0(); } finally { s = keep; }
+    }
+
+    private void showTripPanel0() {
+        final android.app.AlertDialog[] dref = new android.app.AlertDialog[1];
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pd = (int) (18 * s);
+        box.setPadding(pd, (int) (8 * s), pd, pd);
+        sv.addView(box);
+        int dTxt = LIGHT ? 0xFF15171A : 0xFFFFFFFF, dMut = LIGHT ? 0xFF5A5F66 : 0xFFA0A5AD;
+        TextView sum = tv("Sincelejo → Marinilla  ·  ≈ " + Trip.totalKm() + " km  ·  ≈ 10 h con paradas", 17, dTxt, true);
+        box.addView(sum);
+        TextView sum2 = tv(Trip.tollCount() + " peajes  ·  ≈ " + Trip.cop(Trip.tollsKnown()) + " (categoría I, tarifas 2026) + Copacabana", 14, dMut, false);
+        sum2.setPadding(0, (int) (4 * s), 0, (int) (12 * s));
+        box.addView(sum2);
+        String[][] btns = {
+            {tripOn() ? "Terminar el modo viaje" : "Empezar el modo viaje", "go"},
+            {"Abrir la ruta en Waze", "waze"},
+            {"Descargar el mapa de Colombia (sin internet)", "map"}};
+        for (final String[] bt : btns) {
+            TextView b = tv(bt[0], 16, 0xFFFFFFFF, true);
+            b.setGravity(Gravity.CENTER);
+            b.setPadding(pd, (int) (14 * s), pd, (int) (14 * s));
+            GradientDrawable g = new GradientDrawable();
+            g.setColor("go".equals(bt[1]) ? RED : 0xFF2A2E35);
+            g.setCornerRadius(12 * s);
+            b.setBackground(g);
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                if ("go".equals(bt[1])) { if (tripOn()) tripStop(); else tripStart(); }
+                else if ("waze".equals(bt[1])) tripWaze();
+                else tripMap();
+                if (dref[0] != null) dref[0].dismiss();
+            }});
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+            lp.bottomMargin = (int) (8 * s);
+            box.addView(b, lp);
+        }
+        int next = Trip.nextIndex(wLat, wLon);
+        TextView h = tv("La ruta", 15, RED, true);
+        h.setPadding(0, (int) (10 * s), 0, (int) (4 * s));
+        box.addView(h);
+        for (int i = 0; i < Trip.ROUTE.length; i++) {
+            Trip.P rp = Trip.ROUTE[i];
+            StringBuilder line = new StringBuilder();
+            line.append(i == next ? "▶ " : "•  ").append(rp.name).append("  ·  km ").append(rp.km);
+            if (rp.toll != null) line.append("\n     Peaje ").append(rp.toll).append(rp.tollCop > 0 ? "  " + Trip.cop(rp.tollCop) : "  (tarifa por confirmar)");
+            if (rp.note != null) line.append("\n     ").append(rp.note);
+            TextView t = tv(line.toString(), 15, i == next ? RED : dTxt, i == next);
+            t.setPadding(0, (int) (6 * s), 0, (int) (6 * s));
+            box.addView(t);
+        }
+        TextView tips = tv("Consejos: sal temprano para pasar la montaña (Valdivia–Yarumal–Santa Rosa) de día; lleva efectivo para los peajes; "
+            + "en la bajada a Don Matías usa el freno de motor; revisa el estado de las vías en las redes de Invías y de la Gobernación de Antioquia antes de salir. "
+            + "Las distancias y tarifas son aproximadas.", 13, dMut, false);
+        tips.setPadding(0, (int) (12 * s), 0, 0);
+        box.addView(tips);
+        dref[0] = new TB(this, dlg()).setTitle("Viaje a Marinilla").setView(sv).setNegativeButton("Cerrar", null).show();
     }
 
     private void openNavFromBanner() {
@@ -11336,6 +11532,7 @@ public class Main extends Activity {
     private void updateClock() {
         updateIdleClock();
         applyNightDim();
+        try { updateTrip(true); } catch (Throwable ignored) { }
         if (timeTv == null) return;
         Date now = new Date();
         String fmt = prefs.getString("clock", "auto");
@@ -14661,6 +14858,8 @@ public class Main extends Activity {
             NavNotif.enabled(this), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("nav_banner", i == 1).apply(); rebuild(); showSettings(settingsCat);
             }});
+        row(nv, "Viaje a Marinilla", "La ruta desde Sincelejo con peajes, paradas, aviso de descanso y el mapa de Colombia sin conexión",
+            tripOn() ? "En curso" : null, new Runnable() { public void run() { showTripPanel(); } });
         final boolean aw = prefs.getBoolean("auto_waze", true);
         toggle(nv, "Abrir Waze al encender", "Arranca la ruta a Trabajo o a Casa (los favoritos guardados en Waze) y vuelve a StradaOS. Como mucho una vez cada 2 horas",
             aw, new IntCb() { public void on(int i) { prefs.edit().putBoolean("auto_waze", i == 1).apply(); showSettings(settingsCat); }});
