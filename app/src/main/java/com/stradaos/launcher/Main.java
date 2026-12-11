@@ -3423,6 +3423,15 @@ public class Main extends Activity {
             if (np.toll != null) say("Próximo peaje: " + np.toll + (np.tollCop > 0 ? ", " + Trip.cop(np.tollCop) : "") + ". Ten el efectivo a mano.");
             else if (np.note != null && next > 0) say(np.name + ": " + np.note);
         }
+        if (minuteTick && next >= 0 && pypNow()) {
+            String nn = Trip.route()[next].name;
+            boolean near = Trip.dir == 0 ? (nn.startsWith("Don Mat") || nn.startsWith("Barbosa")) : (nn.startsWith("Guarne") || nn.startsWith("Copacabana"));
+            long lastWarn = prefs.getLong("pyp_warn_at", 0);
+            if (near && System.currentTimeMillis() - lastWarn > 30 * 60000L) {
+                prefs.edit().putLong("pyp_warn_at", System.currentTimeMillis()).apply();
+                say("Atención: tienes pico y placa ahora en el Valle de Aburrá, hasta las ocho de la noche. Barbosa, Girardota y Copacabana están dentro de la restricción.");
+            }
+        }
         tripLastNext = next;
         if (tripChip == null) return;
         StringBuilder sb = new StringBuilder(Trip.destName().toUpperCase(I18n.loc));
@@ -3448,7 +3457,9 @@ public class Main extends Activity {
         Trip.dir = prefs.getInt("trip_dir", 0);
         int left = TRIP_CHECK.length - Integer.bitCount(prefs.getInt("trip_check", 0));
         say("Modo viaje a " + Trip.destName() + " activado. Te aviso los peajes y cada dos horas para descansar."
-            + (left > 0 ? " Ojo: te faltan " + left + " cosas de la lista de chequeo." : "") + " Buen viaje.");
+            + (left > 0 ? " Ojo: te faltan " + left + " cosas de la lista de chequeo." : "")
+            + (pypDay(Calendar.getInstance()) == Boolean.TRUE ? " Atención: hoy tienes pico y placa en el Valle de Aburrá, de cinco de la mañana a ocho de la noche." : "")
+            + " Buen viaje.");
     }
 
     private void tripStop() {
@@ -3529,8 +3540,12 @@ public class Main extends Activity {
         sum.setPadding(0, (int) (12 * s), 0, 0);
         box.addView(sum);
         TextView sum2 = tv(Trip.tollCount() + " peajes  ·  ≈ " + Trip.cop(Trip.tollsKnown()) + " (categoría I, tarifas 2026) + Copacabana", 14, dMut, false);
-        sum2.setPadding(0, (int) (4 * s), 0, (int) (12 * s));
+        sum2.setPadding(0, (int) (4 * s), 0, (int) (6 * s));
         box.addView(sum2);
+        TextView pyp = tv(pypSummary() + "  (" + I18n.t("toca para cambiar la placa") + ")", 14, pypDay(Calendar.getInstance()) == Boolean.TRUE ? 0xFFE5484D : dMut, false);
+        pyp.setPadding(0, 0, 0, (int) (12 * s));
+        pyp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (dref[0] != null) dref[0].dismiss(); askPlate(); } });
+        box.addView(pyp);
         int done = Integer.bitCount(prefs.getInt("trip_check", 0)), all = TRIP_CHECK.length;
         String[][] btns = {
             {tripOn() ? "Terminar el modo viaje" : "Empezar el modo viaje", "go"},
@@ -3581,6 +3596,68 @@ public class Main extends Activity {
         tips.setPadding(0, (int) (12 * s), 0, 0);
         box.addView(tips);
         dref[0] = new TB(this, dlg()).setTitle("Viaje " + Trip.originName() + " → " + Trip.destName()).setView(sv).setNegativeButton("Cerrar", null).show();
+    }
+
+    // ── pico y placa: Medellín y el Valle de Aburrá (Barbosa, Girardota, Copacabana… están en la ruta) ──
+    // Rotación del 2.º semestre de 2026 (desde el 3 de agosto), carros particulares por el último número de la placa,
+    // de lunes a viernes de 5:00 a. m. a 8:00 p. m.; no aplica en festivos. Rionegro y Marinilla no tienen pico y placa.
+    // La rotación cambia cada semestre: después de enero de 2027 la app avisa que hay que confirmarla.
+    static final int[][] PYP_2026_2 = {{5, 8}, {1, 4}, {0, 2}, {3, 6}, {7, 9}};   // lunes … viernes
+    static final String[] PYP_FESTIVOS = {"2026-12-08", "2026-12-25", "2027-01-01", "2027-01-11"};
+
+    private String plate() { return prefs.getString("car_plate", "DZM177").toUpperCase(java.util.Locale.US).replaceAll("[^A-Z0-9]", ""); }
+
+    private int plateDigit() {
+        String p = plate();
+        for (int i = p.length() - 1; i >= 0; i--) if (Character.isDigit(p.charAt(i))) return p.charAt(i) - '0';
+        return -1;
+    }
+
+    /** ¿La placa tiene pico y placa ese día? (sin mirar la hora). null = la rotación ya no está confirmada. */
+    private Boolean pypDay(Calendar c) {
+        if (c.get(Calendar.YEAR) > 2027 || (c.get(Calendar.YEAR) == 2027 && c.get(Calendar.MONTH) > Calendar.JANUARY)) return null;
+        int dow = c.get(Calendar.DAY_OF_WEEK);
+        if (dow == Calendar.SATURDAY || dow == Calendar.SUNDAY) return false;
+        String d = String.format(java.util.Locale.US, "%04d-%02d-%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH));
+        for (String f : PYP_FESTIVOS) if (f.equals(d)) return false;
+        int dig = plateDigit();
+        if (dig < 0) return false;
+        for (int x : PYP_2026_2[dow - Calendar.MONDAY]) if (x == dig) return true;
+        return false;
+    }
+
+    private boolean pypNow() {
+        Calendar c = Calendar.getInstance();
+        Boolean d = pypDay(c);
+        int h = c.get(Calendar.HOUR_OF_DAY);
+        return d != null && d && h >= 5 && h < 20;
+    }
+
+    private String pypDayName() {
+        int dig = plateDigit();
+        String[] days = {"lunes", "martes", "miércoles", "jueves", "viernes"};
+        for (int i = 0; i < 5; i++) for (int x : PYP_2026_2[i]) if (x == dig) return days[i];
+        return null;
+    }
+
+    private String pypSummary() {
+        String day = pypDayName();
+        Boolean today = pypDay(Calendar.getInstance());
+        String p = plate();
+        String shown = p.length() == 6 ? p.substring(0, 3) + " " + p.substring(3) : p;
+        if (today == null) return "Pico y placa (placa " + shown + "): la rotación de 2027 aún no está en la app; confírmala antes de pasar por el Valle de Aburrá.";
+        return "Pico y placa (placa " + shown + "): " + (day != null ? "los " + day : "sin día") + " de 5:00 a. m. a 8:00 p. m. en Medellín y el Valle de Aburrá "
+            + "(en la ruta: Barbosa, Girardota y Copacabana). Rionegro y Marinilla no tienen."
+            + (today ? "\n⚠ HOY tienes pico y placa: pasa por el Valle de Aburrá antes de las 5:00 a. m. o después de las 8:00 p. m." : "");
+    }
+
+    private void askPlate() {
+        askText(I18n.t("Placa del carro"), plate(), new TextCb() { public void on(String v) {
+            String p = v.toUpperCase(java.util.Locale.US).replaceAll("[^A-Z0-9]", "");
+            if (p.length() < 5) { toast("Placa no válida"); return; }
+            prefs.edit().putString("car_plate", p).apply();
+            toast(pypSummary());
+        }});
     }
 
     // ── lista de chequeo antes de salir (se guarda marcada; se borra al terminar un viaje) ──
@@ -15013,6 +15090,7 @@ public class Main extends Activity {
             NavNotif.enabled(this), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("nav_banner", i == 1).apply(); rebuild(); showSettings(settingsCat);
             }});
+        row(nv, "Placa del carro", "Para avisarte el pico y placa en Medellín y el Valle de Aburrá", plate(), new Runnable() { public void run() { askPlate(); } });
         row(nv, "Viaje a Marinilla (ida y regreso)", "Ruta con peajes y paradas, lista de chequeo, clima en la ruta, emergencia, aviso de descanso y mapa sin conexión",
             tripOn() ? "En curso" : null, new Runnable() { public void run() { showTripPanel(); } });
         final boolean aw = prefs.getBoolean("auto_waze", true);
