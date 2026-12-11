@@ -1,0 +1,2190 @@
+--------- beginning of main
+D/AndroidRuntime( 2552): Shutting down VM
+D/AndroidRuntime( 2566): 
+D/AndroidRuntime( 2566): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2566): CheckJNI is ON
+E/memtrack( 2566): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2566): failed to load memtrack module: -2
+D/AndroidRuntime( 2566): Calling main entry com.android.commands.am.Am
+--------- beginning of system
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main} from uid 0 on display 0
+D/AndroidRuntime( 2566): Shutting down VM
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 1142): HostConnection::get() New Host Connection established 0xb4b101f0, tid 2123
+E/libprocessgroup( 2578): failed to make and chown /acct/uid_10053: Read-only file system
+W/Zygote  ( 2578): createProcessGroup failed, kernel missing CONFIG_CGROUP_CPUACCT?
+I/art     ( 2578): Not late-enabling -Xcheck:jni (already on)
+I/ActivityManager( 1489): Start proc com.stradaos.launcher.debug for activity com.stradaos.launcher.debug/com.stradaos.launcher.Main: pid=2578 uid=10053 gids={50053, 9997, 3003, 1028, 1015, 3002, 3001} abi=x86
+I/art     ( 1154): Explicit concurrent mark sweep GC freed 705(30KB) AllocSpace objects, 0(0B) LOS objects, 90% free, 110KB/1134KB, paused 309us total 8.925ms
+I/art     ( 1154): Explicit concurrent mark sweep GC freed 3(64B) AllocSpace objects, 0(0B) LOS objects, 90% free, 110KB/1134KB, paused 290us total 3.398ms
+I/art     ( 1154): Explicit concurrent mark sweep GC freed 7(256B) AllocSpace objects, 0(0B) LOS objects, 90% free, 110KB/1134KB, paused 476us total 7.001ms
+D/EGL_emulation( 2060): eglMakeCurrent: 0xae884100: ver 3 0
+I/art     ( 2578): Background sticky concurrent mark sweep GC freed 4274(889KB) AllocSpace objects, 0(0B) LOS objects, 0% free, 1579KB/1579KB, paused 773us total 126.222ms
+D/OpenGLRenderer( 2578): Render dirty regions requested: true
+D/        ( 2578): HostConnection::get() New Host Connection established 0xabfa5ce0, tid 2578
+D/Atlas   ( 2578): Validating map...
+D/        ( 2578): HostConnection::get() New Host Connection established 0xaebca0b0, tid 2597
+I/OpenGLRenderer( 2578): Initialized EGL, version 1.4
+D/EGL_emulation( 2578): eglCreateContext: 0xaeb0c160: maj 3 min 0 rcv 3
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/eglCodecCommon( 2578): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 2578): glUtilsParamSize: unknow param 0x00008824
+D/OpenGLRenderer( 2578): Enabling debug mode 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+W/StradaI18n( 2578): en	mph
+W/StradaI18n( 2578): en	Android Auto
+W/StradaI18n( 2578): en	CarPlay
+W/StradaI18n( 2578): en	Bluetooth
+D/WifiService( 1489): New client listening to asynchronous messages
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	Comandos de voz
+D/AlarmManagerService( 1489): Kernel timezone updated to 0 minutes west of GMT
+D/AlarmManagerService( 1489): Setting time of day to sec=1797014240
+V/AlarmClock( 2125): AlarmInitReceiver android.intent.action.TIME_SET
+V/AlarmClock( 2125): AlarmInitReceiver finished
+I/Choreographer( 2578): Skipped 42 frames!  The application may be doing too much work on its main thread.
+I/ActivityManager( 1489): Displayed com.stradaos.launcher.debug/com.stradaos.launcher.Main: +1s190ms
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/InitAlarmsService( 2272): Clearing and rescheduling alarms.
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2608): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2608
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2613): 
+D/AndroidRuntime( 2613): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2613): CheckJNI is ON
+E/memtrack( 2613): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2613): failed to load memtrack module: -2
+D/AndroidRuntime( 2613): Calling main entry com.android.commands.input.Input
+I/Input   ( 2613): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=38489, downTime=38489, deviceId=-1, source=0x101 }
+I/Input   ( 2613): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=38489, downTime=38489, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2613): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 2625): 
+D/AndroidRuntime( 2625): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2625): CheckJNI is ON
+E/memtrack( 2625): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2625): failed to load memtrack module: -2
+D/AndroidRuntime( 2625): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2625): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2641): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2641
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2646): 
+D/AndroidRuntime( 2646): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2646): CheckJNI is ON
+E/memtrack( 2646): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2646): failed to load memtrack module: -2
+D/AndroidRuntime( 2646): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2646): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2658): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2658
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2663): 
+D/AndroidRuntime( 2663): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2663): CheckJNI is ON
+E/memtrack( 2663): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2663): failed to load memtrack module: -2
+D/AndroidRuntime( 2663): Calling main entry com.android.commands.input.Input
+I/Input   ( 2663): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=57715, downTime=57715, deviceId=-1, source=0x101 }
+I/Input   ( 2663): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=57715, downTime=57715, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2663): Shutting down VM
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 2676): 
+D/AndroidRuntime( 2676): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2676): CheckJNI is ON
+E/memtrack( 2676): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2676): failed to load memtrack module: -2
+D/AndroidRuntime( 2676): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2676): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/StradaI18n( 2578): en	API Demos
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/StradaI18n( 2578): en	Browser
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/StradaI18n( 2578): en	Calculator
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/StradaI18n( 2578): en	Calendar
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/StradaI18n( 2578): en	Camera
+W/StradaI18n( 2578): en	Clock
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+I/StradaMapa( 2578): calle (Photon): null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+I/MediaFocusControl( 1489):  AudioFocus  abandonAudioFocus() from android.media.AudioManager@c08eaa7com.android.music.MediaPlaybackService$3@3b74fb54
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2690): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2690
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2695): 
+D/AndroidRuntime( 2695): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2695): CheckJNI is ON
+E/memtrack( 2695): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2695): failed to load memtrack module: -2
+D/AndroidRuntime( 2695): Calling main entry com.android.commands.input.Input
+I/Input   ( 2695): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=66610, downTime=66610, deviceId=-1, source=0x101 }
+I/Input   ( 2695): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=66610, downTime=66610, deviceId=-1, source=0x101 }
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 2695): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 2707): 
+D/AndroidRuntime( 2707): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2707): CheckJNI is ON
+E/memtrack( 2707): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2707): failed to load memtrack module: -2
+D/AndroidRuntime( 2707): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2707): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	StradaOS
+W/StradaI18n( 2578): en	None
+W/StradaI18n( 2578): en	Phone
+W/StradaI18n( 2578): en	Botón de micrófono en el inicio
+W/StradaI18n( 2578): en	Tócalo y habla. Arrástralo para cambiarlo de lugar
+W/StradaI18n( 2578): en	Responder en voz alta
+W/StradaI18n( 2578): en	StradaOS confirma lo que hizo («Vamos a Macayepos»)
+W/StradaI18n( 2578): en	Tecla de voz del volante
+W/StradaI18n( 2578): en	Si el volante o el radio tienen botón de voz o búsqueda
+W/StradaI18n( 2578): en	Reconocer sin internet
+W/StradaI18n( 2578): en	Si el equipo tiene el español descargado (Android 6+). Funciona en zonas sin señal
+W/StradaI18n( 2578): en	Volver a centrar el botón
+W/StradaI18n( 2578): en	Si quedó escondido detrás de algo
+W/StradaI18n( 2578): en	También puedes poner «Comandos de voz» en un botón de la barra
+W/StradaI18n( 2578): en	¿Qué puedo decir?
+W/StradaI18n( 2578): en	Mensajes en voz alta
+W/StradaI18n( 2578): en	Leer mensajes nuevos
+W/StradaI18n( 2578): en	WhatsApp, Telegram y SMS que lleguen a esta pantalla
+W/StradaI18n( 2578): en	Leer también el texto
+W/StradaI18n( 2578): en	Apagado: solo dice quién escribió (útil con pasajeros)
+W/StradaI18n( 2578): en	Enviar sin confirmar
+W/StradaI18n( 2578): en	Apagado: muestra la respuesta y espera que toques «Enviar»
+W/StradaI18n( 2578): en	Activar el acceso a notificaciones
+W/StradaI18n( 2578): en	Sin esto StradaOS no ve los mensajes
+W/StradaI18n( 2578): en	Asistente (Jarvis)
+W/StradaI18n( 2578): en	Conversar con la IA
+W/StradaI18n( 2578): en	Lo que no sea una orden (música, rutas…) se lo preguntas al asistente
+W/StradaI18n( 2578): en	IA y API key
+W/StradaI18n( 2578): en	Claude, Gemini, Groq… es la misma que explica los códigos del motor
+W/StradaI18n( 2578): en	Not set up
+W/StradaI18n( 2578): en	Seguir escuchando
+W/StradaI18n( 2578): en	Después de responder vuelve a escuchar. Di «gracias» o «listo» para terminar
+W/StradaI18n( 2578): en	Nombre del asistente
+W/StradaI18n( 2578): en	Jarvis
+W/StradaI18n( 2578): en	La voz con la que habla StradaOS (navegación, mensajes y asistente)
+W/StradaI18n( 2578): en	Automatic
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2719): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2719
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2724): 
+D/AndroidRuntime( 2724): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2724): CheckJNI is ON
+E/memtrack( 2724): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2724): failed to load memtrack module: -2
+D/AndroidRuntime( 2724): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2724): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	Carátula por defecto
+W/StradaI18n( 2578): en	La imagen que se ve cuando la canción no trae carátula
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2736): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2736
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2741): 
+D/AndroidRuntime( 2741): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2741): CheckJNI is ON
+E/memtrack( 2741): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2741): failed to load memtrack module: -2
+D/AndroidRuntime( 2741): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2741): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	Android Auto and CarPlay
+W/StradaI18n( 2578): en	Ukiah
+W/StradaI18n( 2578): en	Ukiah (GPS)
+W/StradaI18n( 2578): en	Indicaciones de Waze sobre el mapa
+W/StradaI18n( 2578): en	Mientras Waze, Maps u otra app navega detrás, su siguiente giro, la distancia y la llegada se ven arriba del mapa de la pantalla principal. Usa el acceso a notificaciones
+W/StradaI18n( 2578): en	Placa del carro
+W/StradaI18n( 2578): en	Para avisarte el pico y placa en Medellín y el Valle de Aburrá
+W/StradaI18n( 2578): en	Viaje a Marinilla (ida y regreso)
+W/StradaI18n( 2578): en	Ruta con peajes y paradas, lista de chequeo, clima en la ruta, emergencia, aviso de descanso y mapa sin conexión
+W/StradaI18n( 2578): en	Abrir Waze al encender
+W/StradaI18n( 2578): en	Arranca la ruta a Trabajo o a Casa (los favoritos guardados en Waze) y vuelve a StradaOS. Como mucho una vez cada 2 horas
+W/StradaI18n( 2578): en	Según la hora
+W/StradaI18n( 2578): en	Destino
+W/StradaI18n( 2578): en	«Según la hora»: antes de las 12 m. a Trabajo; desde las 12, a Casa
+W/StradaI18n( 2578): en	Volver a StradaOS
+W/StradaI18n( 2578): en	A los pocos segundos regresa al inicio; Waze sigue guiando detrás
+W/StradaI18n( 2578): en	Same as the interface
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2753): HostConnection::get() New Host Connection established 0xb674e3d0, tid 2753
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2758): 
+D/AndroidRuntime( 2758): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2758): CheckJNI is ON
+E/memtrack( 2758): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2758): failed to load memtrack module: -2
+D/AndroidRuntime( 2758): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2758): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2770): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2770
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2775): 
+D/AndroidRuntime( 2775): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2775): CheckJNI is ON
+E/memtrack( 2775): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2775): failed to load memtrack module: -2
+D/AndroidRuntime( 2775): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2775): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.camera: Resource ID #0x0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2787): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2787
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2792): 
+D/AndroidRuntime( 2792): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2792): CheckJNI is ON
+E/memtrack( 2792): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2792): failed to load memtrack module: -2
+D/AndroidRuntime( 2792): Calling main entry com.android.commands.input.Input
+I/Input   ( 2792): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=100882, downTime=100882, deviceId=-1, source=0x101 }
+I/Input   ( 2792): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=100882, downTime=100882, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2792): Shutting down VM
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 2804): 
+D/AndroidRuntime( 2804): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2804): CheckJNI is ON
+E/memtrack( 2804): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2804): failed to load memtrack module: -2
+D/AndroidRuntime( 2804): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2804): Shutting down VM
+E/art     ( 2804): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 2804): NOTE: attach of thread 'Binder_2' failed
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	Order: A-Z
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.contacts: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.customlocale2: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.development_settings: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.providers.downloads.ui: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.email: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.mms: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.music: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.quicksearchbox: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.settings: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2816): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2816
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2821): 
+D/AndroidRuntime( 2821): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2821): CheckJNI is ON
+E/memtrack( 2821): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2821): failed to load memtrack module: -2
+D/AndroidRuntime( 2821): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2821): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 2833): 
+D/AndroidRuntime( 2833): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2833): CheckJNI is ON
+E/memtrack( 2833): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2833): failed to load memtrack module: -2
+D/AndroidRuntime( 2833): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2833): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2845): HostConnection::get() New Host Connection established 0xb674e3d0, tid 2845
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2850): 
+D/AndroidRuntime( 2850): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2850): CheckJNI is ON
+E/memtrack( 2850): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2850): failed to load memtrack module: -2
+D/AndroidRuntime( 2850): Calling main entry com.android.commands.input.Input
+I/Input   ( 2850): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=120540, downTime=120540, deviceId=-1, source=0x101 }
+I/Input   ( 2850): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=120540, downTime=120540, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2850): Shutting down VM
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 2862): 
+D/AndroidRuntime( 2862): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2862): CheckJNI is ON
+E/memtrack( 2862): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2862): failed to load memtrack module: -2
+D/AndroidRuntime( 2862): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2862): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+I/ActivityManager( 1489): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=android/com.android.internal.app.ResolverActivity} from uid 10053 on display 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 520192
+D/        ( 1489): HostConnection::get() New Host Connection established 0xa25136a0, tid 1927
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+E/libprocessgroup( 2874): failed to make and chown /acct/uid_1000: Read-only file system
+W/Zygote  ( 2874): createProcessGroup failed, kernel missing CONFIG_CGROUP_CPUACCT?
+I/ActivityManager( 1489): Start proc system:ui for activity android/com.android.internal.app.ResolverActivity: pid=2874 uid=1000 gids={41000, 9997, 1028, 1015, 3002, 3001, 3003} abi=x86
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/ResolverActivity( 2874): sinceTime=1795804737415
+V/RenderScript( 2578): 0xa2647200 Launching thread(s), CPUs 2
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2874): HostConnection::get() New Host Connection established 0xae781650, tid 2874
+I/ActivityManager( 1489): Displayed android/com.android.internal.app.ResolverActivity: +101ms
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/TaskPersister( 1489): removeObsoleteFile: deleting file=4_task_thumbnail.png
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2894): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2894
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2899): 
+D/AndroidRuntime( 2899): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2899): CheckJNI is ON
+E/memtrack( 2899): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2899): failed to load memtrack module: -2
+D/AndroidRuntime( 2899): Calling main entry com.android.commands.input.Input
+I/Input   ( 2899): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=128288, downTime=128288, deviceId=-1, source=0x101 }
+I/Input   ( 2899): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=128288, downTime=128288, deviceId=-1, source=0x101 }
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 520192
+D/        ( 1489): HostConnection::get() New Host Connection established 0x9ef916f0, tid 1908
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2899): Shutting down VM
+I/ActivityManager( 1489): Killing 2107:com.android.music/u0a33 (adj 15): empty #17
+W/libprocessgroup( 1489): failed to open /acct/uid_10033/pid_2107/cgroup.procs: No such file or directory
+W/ActivityManager( 1489): Duplicate finish request for ActivityRecord{31700d4e u0 android/com.android.internal.app.ResolverActivity t5 f}
+W/libprocessgroup( 1489): failed to open /acct/uid_10033/pid_2107/cgroup.procs: No such file or directory
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/AndroidRuntime( 2911): 
+D/AndroidRuntime( 2911): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2911): CheckJNI is ON
+E/memtrack( 2911): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2911): failed to load memtrack module: -2
+D/AndroidRuntime( 2911): Calling main entry com.android.commands.input.Input
+I/Input   ( 2911): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=130608, downTime=130608, deviceId=-1, source=0x101 }
+I/Input   ( 2911): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=130608, downTime=130608, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2911): Shutting down VM
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/TaskPersister( 1489): removeObsoleteFile: deleting file=4_task.xml
+D/TaskPersister( 1489): removeObsoleteFile: deleting file=5_task_thumbnail.png
+D/AndroidRuntime( 2923): 
+D/AndroidRuntime( 2923): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2923): CheckJNI is ON
+E/memtrack( 2923): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2923): failed to load memtrack module: -2
+D/AndroidRuntime( 2923): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2923): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+I/InputReader( 1489): Reconfiguring input devices.  changes=0x00000010
+D/BackupManagerService( 1489): Received broadcast Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.stradaos.launcher.debug flg=0x4000010 (has extras) }
+I/Launcher( 2060): Deferring update until onResume
+I/Launcher( 2060): Deferring update until onResume
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2934): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2934
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2939): 
+D/AndroidRuntime( 2939): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2939): CheckJNI is ON
+E/memtrack( 2939): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2939): failed to load memtrack module: -2
+D/AndroidRuntime( 2939): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2939): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2951): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2951
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2956): 
+D/AndroidRuntime( 2956): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2956): CheckJNI is ON
+E/memtrack( 2956): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2956): failed to load memtrack module: -2
+D/AndroidRuntime( 2956): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2956): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	Zoom: 17
+W/StradaI18n( 2578): en	Vista: 2D · teselas en el último cuadro: 20
+W/StradaI18n( 2578): en	Cuadros por segundo en movimiento (2D): 40
+W/StradaI18n( 2578): en	OpenTopoMap
+W/StradaI18n( 2578): en	OpenStreetMap
+W/StradaI18n( 2578): en	Android 5.0.2 (API 21)
+W/StradaI18n( 2578): en	Location permission: yes
+W/StradaI18n( 2578): en	Head unit GPS: on · network location: off
+W/StradaI18n( 2578): en	Last signal: 0 s ago
+W/StradaI18n( 2578): en	Searching for 2 min
+W/StradaI18n( 2578): en	Position: 39.23726, -123.15003
+W/StradaI18n( 2578): en	Offline map: none
+W/StradaI18n( 2578): en	Provider: OSM Germany
+W/StradaI18n( 2578): en	Live traffic: inactive
+W/StradaI18n( 2578): en	Tiles downloaded: 20 · cached: 20
+W/StradaI18n( 2578): en	Errors in a row: 0
+W/StradaI18n( 2578): en	Last error: —
+W/StradaI18n( 2578): en	Sources tried:
+W/StradaI18n( 2578): en	OSM Germany
+W/StradaI18n( 2578): en	• OSM Germany: OK
+W/StradaI18n( 2578): en	OSM France
+W/StradaI18n( 2578): en	not tried
+W/StradaI18n( 2578): en	• OSM France: not tried
+W/StradaI18n( 2578): en	OSM Humanitarian
+W/StradaI18n( 2578): en	• OSM Humanitarian: not tried
+W/StradaI18n( 2578): en	• OpenTopoMap: not tried
+W/StradaI18n( 2578): en	Esri dark gray
+W/StradaI18n( 2578): en	• Esri dark gray: not tried
+W/StradaI18n( 2578): en	• OpenStreetMap: not tried
+W/StradaI18n( 2578): en	TLS ready (TLSv1.2), 118 roots
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 2968): HostConnection::get() New Host Connection established 0xb664e3d0, tid 2968
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 2973): 
+D/AndroidRuntime( 2973): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2973): CheckJNI is ON
+E/memtrack( 2973): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2973): failed to load memtrack module: -2
+D/AndroidRuntime( 2973): Calling main entry com.android.commands.input.Input
+I/Input   ( 2973): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=152194, downTime=152194, deviceId=-1, source=0x101 }
+I/Input   ( 2973): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=152194, downTime=152194, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 2973): Shutting down VM
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 2985): 
+D/AndroidRuntime( 2985): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 2985): CheckJNI is ON
+E/memtrack( 2985): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2985): failed to load memtrack module: -2
+D/AndroidRuntime( 2985): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 2985): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3003): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3003
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3008): 
+D/AndroidRuntime( 3008): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3008): CheckJNI is ON
+E/memtrack( 3008): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3008): failed to load memtrack module: -2
+D/AndroidRuntime( 3008): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3008): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3021): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3021
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3026): 
+D/AndroidRuntime( 3026): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3026): CheckJNI is ON
+E/memtrack( 3026): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3026): failed to load memtrack module: -2
+D/AndroidRuntime( 3026): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3026): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3039): 
+D/AndroidRuntime( 3039): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3039): CheckJNI is ON
+E/memtrack( 3039): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3039): failed to load memtrack module: -2
+D/AndroidRuntime( 3039): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3039): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3052): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3052
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3057): 
+D/AndroidRuntime( 3057): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3057): CheckJNI is ON
+E/memtrack( 3057): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3057): failed to load memtrack module: -2
+D/AndroidRuntime( 3057): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3057): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3070): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3070
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3075): 
+D/AndroidRuntime( 3075): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3075): CheckJNI is ON
+E/memtrack( 3075): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3075): failed to load memtrack module: -2
+D/AndroidRuntime( 3075): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3075): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3091): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3091
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3096): 
+D/AndroidRuntime( 3096): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3096): CheckJNI is ON
+E/memtrack( 3096): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3096): failed to load memtrack module: -2
+D/AndroidRuntime( 3096): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3096): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3109): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3109
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3114): 
+D/AndroidRuntime( 3114): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3114): CheckJNI is ON
+E/memtrack( 3114): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3114): failed to load memtrack module: -2
+D/AndroidRuntime( 3114): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3114): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3127): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3127
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3132): 
+D/AndroidRuntime( 3132): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3132): CheckJNI is ON
+E/memtrack( 3132): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3132): failed to load memtrack module: -2
+D/AndroidRuntime( 3132): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3132): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3144): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3144
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3149): 
+D/AndroidRuntime( 3149): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3149): CheckJNI is ON
+E/memtrack( 3149): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3149): failed to load memtrack module: -2
+D/AndroidRuntime( 3149): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3149): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3161): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3161
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3166): 
+D/AndroidRuntime( 3166): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3166): CheckJNI is ON
+E/memtrack( 3166): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3166): failed to load memtrack module: -2
+D/AndroidRuntime( 3166): Calling main entry com.android.commands.input.Input
+I/Input   ( 3166): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=212743, downTime=212743, deviceId=-1, source=0x101 }
+I/Input   ( 3166): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=212743, downTime=212743, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3166): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3178): 
+D/AndroidRuntime( 3178): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3178): CheckJNI is ON
+E/memtrack( 3178): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3178): failed to load memtrack module: -2
+D/AndroidRuntime( 3178): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3178): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.contacts: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.customlocale2: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.development_settings: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.providers.downloads.ui: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.email: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.mms: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.music: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.quicksearchbox: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.settings: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3190): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3190
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3195): 
+D/AndroidRuntime( 3195): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3195): CheckJNI is ON
+E/memtrack( 3195): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3195): failed to load memtrack module: -2
+D/AndroidRuntime( 3195): Calling main entry com.android.commands.input.Input
+I/Input   ( 3195): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=221524, downTime=221524, deviceId=-1, source=0x101 }
+I/Input   ( 3195): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=221524, downTime=221524, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3195): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3207): 
+D/AndroidRuntime( 3207): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3207): CheckJNI is ON
+E/memtrack( 3207): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3207): failed to load memtrack module: -2
+D/AndroidRuntime( 3207): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3207): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3220): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3220
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3225): 
+D/AndroidRuntime( 3225): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3225): CheckJNI is ON
+E/memtrack( 3225): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3225): failed to load memtrack module: -2
+D/AndroidRuntime( 3225): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3225): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3238): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3238
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3243): 
+D/AndroidRuntime( 3243): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3243): CheckJNI is ON
+E/memtrack( 3243): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3243): failed to load memtrack module: -2
+D/AndroidRuntime( 3243): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3243): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3255): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3255
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3260): 
+D/AndroidRuntime( 3260): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3260): CheckJNI is ON
+E/memtrack( 3260): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3260): failed to load memtrack module: -2
+D/AndroidRuntime( 3260): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3260): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3273): 
+D/AndroidRuntime( 3273): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3273): CheckJNI is ON
+E/memtrack( 3273): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3273): failed to load memtrack module: -2
+D/AndroidRuntime( 3273): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3273): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3286): 
+D/AndroidRuntime( 3286): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3286): CheckJNI is ON
+E/memtrack( 3286): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3286): failed to load memtrack module: -2
+D/AndroidRuntime( 3286): Calling main entry com.android.commands.wm.Wm
+I/WindowManager( 1489): Using new display size: 1920x720
+V/ActivityManager( 1489): Display changed displayId=0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+I/ActivityManager( 1489): Config changes=d00 {1.0 310mcc260mnc en_US ldltr sw720dp w1920dp h695dp 160dpi xlrg long land finger -keyb/v/h tball/v s.8}
+D/AndroidRuntime( 3286): Shutting down VM
+I/InputReader( 1489): Reconfiguring input devices.  changes=0x00000004
+I/InputReader( 1489): Device reconfigured: id=0, name='qwerty2', size 1920x1125, orientation 0, mode 1, display id 0
+I/InputReader( 1489): Reconfiguring input devices.  changes=0x00000004
+D/EGL_emulation( 1754): eglMakeCurrent: 0xae825100: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+I/WindowManager( 1489): Screen frozen for +115ms due to Window{2d8e19c1 u0 com.stradaos.launcher.debug/com.stradaos.launcher.Main}
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3300): 
+D/AndroidRuntime( 3300): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3300): CheckJNI is ON
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 5529600
+E/memtrack( 3300): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3300): failed to load memtrack module: -2
+D/AndroidRuntime( 3300): Calling main entry com.android.commands.wm.Wm
+I/WindowManager( 1489): Using new display density: 240
+V/ActivityManager( 1489): Display changed displayId=0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3300): Shutting down VM
+I/ActivityManager( 1489): Config changes=1d00 {1.0 310mcc260mnc en_US ldltr sw480dp w1280dp h463dp 240dpi lrg long land finger -keyb/v/h tball/v s.9}
+I/ActivityThread( 2874): Switching default density from 160 to 240
+I/ActivityThread( 2272): Switching default density from 160 to 240
+I/ActivityThread( 2532): Switching default density from 160 to 240
+I/ActivityThread( 2335): Switching default density from 160 to 240
+I/ActivityThread( 1998): Switching default density from 160 to 240
+I/ActivityThread( 2142): Switching default density from 160 to 240
+I/ActivityThread( 2291): Switching default density from 160 to 240
+I/ActivityThread( 1969): Switching default density from 160 to 240
+I/ActivityThread( 2512): Switching default density from 160 to 240
+I/ActivityThread( 2578): Switching default density from 160 to 240
+I/ActivityThread( 2125): Switching default density from 160 to 240
+I/ActivityThread( 2158): Switching default density from 160 to 240
+I/ActivityThread( 2233): Switching default density from 160 to 240
+I/ActivityThread( 1847): Switching default density from 160 to 240
+I/ActivityThread( 2177): Switching default density from 160 to 240
+I/ActivityThread( 1953): Switching default density from 160 to 240
+I/ActivityThread( 2316): Switching default density from 160 to 240
+I/ActivityThread( 1928): Switching default density from 160 to 240
+I/ActivityThread( 2213): Switching default density from 160 to 240
+I/ActivityThread( 1901): Switching default density from 160 to 240
+I/ActivityThread( 1489): Switching default density from 160 to 240
+I/ActivityThread( 1754): Switching default density from 160 to 240
+I/ActivityThread( 2060): Switching default density from 160 to 240
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+W/StradaI18n( 2578): en	mph
+W/StradaI18n( 2578): en	Android Auto
+W/StradaI18n( 2578): en	CarPlay
+W/StradaI18n( 2578): en	Bluetooth
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	Comandos de voz
+I/WindowManager( 1489): Screen frozen for +190ms due to Window{67abb94 u0 com.stradaos.launcher.debug/com.stradaos.launcher.Main}
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+I/art     ( 1489): Explicit concurrent mark sweep GC freed 3568(169KB) AllocSpace objects, 0(0B) LOS objects, 32% free, 8MB/12MB, paused 393us total 9.985ms
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3319): 
+D/AndroidRuntime( 3319): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3319): CheckJNI is ON
+E/memtrack( 3319): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3319): failed to load memtrack module: -2
+D/AndroidRuntime( 3319): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3319): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3331): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3331
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3336): 
+D/AndroidRuntime( 3336): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3336): CheckJNI is ON
+E/memtrack( 3336): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3336): failed to load memtrack module: -2
+D/AndroidRuntime( 3336): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3336): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	StradaOS
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3348): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3348
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3353): 
+D/AndroidRuntime( 3353): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3353): CheckJNI is ON
+E/memtrack( 3353): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3353): failed to load memtrack module: -2
+D/AndroidRuntime( 3353): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3353): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3365): 
+D/AndroidRuntime( 3365): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3365): CheckJNI is ON
+E/memtrack( 3365): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3365): failed to load memtrack module: -2
+D/AndroidRuntime( 3365): Calling main entry com.android.commands.wm.Wm
+I/WindowManager( 1489): Using new display size: 1024x600
+V/ActivityManager( 1489): Display changed displayId=0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+I/ActivityManager( 1489): Config changes=d00 {1.0 310mcc260mnc en_US ldltr sw400dp w682dp h374dp 240dpi nrml long land finger -keyb/v/h tball/v s.10}
+D/AndroidRuntime( 3365): Shutting down VM
+I/InputReader( 1489): Reconfiguring input devices.  changes=0x00000004
+I/InputReader( 1489): Device reconfigured: id=0, name='qwerty2', size 1024x600, orientation 0, mode 1, display id 0
+D/EGL_emulation( 1754): eglMakeCurrent: 0xae825100: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+I/WindowManager( 1489): Screen frozen for +109ms due to Window{67abb94 u0 com.stradaos.launcher.debug/com.stradaos.launcher.Main}
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3379): 
+D/AndroidRuntime( 3379): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3379): CheckJNI is ON
+E/memtrack( 3379): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3379): failed to load memtrack module: -2
+D/AndroidRuntime( 3379): Calling main entry com.android.commands.wm.Wm
+I/WindowManager( 1489): Using new display density: 160
+V/ActivityManager( 1489): Display changed displayId=0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+I/ActivityManager( 1489): Config changes=1d00 {1.0 310mcc260mnc en_US ldltr sw600dp w1024dp h562dp 160dpi lrg long land finger -keyb/v/h tball/v s.11}
+I/ActivityThread( 1998): Switching default density from 240 to 160
+I/ActivityThread( 2512): Switching default density from 240 to 160
+I/ActivityThread( 2874): Switching default density from 240 to 160
+I/ActivityThread( 2578): Switching default density from 240 to 160
+I/ActivityThread( 2291): Switching default density from 240 to 160
+I/ActivityThread( 2272): Switching default density from 240 to 160
+I/ActivityThread( 1847): Switching default density from 240 to 160
+I/ActivityThread( 2125): Switching default density from 240 to 160
+I/ActivityThread( 2233): Switching default density from 240 to 160
+I/ActivityThread( 2532): Switching default density from 240 to 160
+I/ActivityThread( 2316): Switching default density from 240 to 160
+I/ActivityThread( 1953): Switching default density from 240 to 160
+I/ActivityThread( 2142): Switching default density from 240 to 160
+I/ActivityThread( 1969): Switching default density from 240 to 160
+I/ActivityThread( 1754): Switching default density from 240 to 160
+I/ActivityThread( 1901): Switching default density from 240 to 160
+I/ActivityThread( 2060): Switching default density from 240 to 160
+I/ActivityThread( 1489): Switching default density from 240 to 160
+I/ActivityThread( 2158): Switching default density from 240 to 160
+I/ActivityThread( 1928): Switching default density from 240 to 160
+I/ActivityThread( 2335): Switching default density from 240 to 160
+I/ActivityThread( 2177): Switching default density from 240 to 160
+I/ActivityThread( 2213): Switching default density from 240 to 160
+D/AndroidRuntime( 3379): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+W/StradaI18n( 2578): en	mph
+W/StradaI18n( 2578): en	Android Auto
+W/StradaI18n( 2578): en	CarPlay
+W/StradaI18n( 2578): en	Bluetooth
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	Comandos de voz
+I/WindowManager( 1489): Screen frozen for +203ms due to Window{28596d8c u0 com.stradaos.launcher.debug/com.stradaos.launcher.Main}
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+I/art     ( 1489): Explicit concurrent mark sweep GC freed 6160(259KB) AllocSpace objects, 0(0B) LOS objects, 32% free, 8MB/12MB, paused 341us total 11.961ms
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3396): 
+D/AndroidRuntime( 3396): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3396): CheckJNI is ON
+E/memtrack( 3396): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3396): failed to load memtrack module: -2
+D/AndroidRuntime( 3396): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3396): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3408): 
+D/AndroidRuntime( 3408): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3408): CheckJNI is ON
+E/memtrack( 3408): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3408): failed to load memtrack module: -2
+D/AndroidRuntime( 3408): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3408): Shutting down VM
+E/art     ( 3408): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 3408): NOTE: attach of thread 'Binder_1' failed
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	mph
+W/StradaI18n( 2578): en	Android Auto
+W/StradaI18n( 2578): en	CarPlay
+W/StradaI18n( 2578): en	Bluetooth
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	Comandos de voz
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3420): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3420
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3425): 
+D/AndroidRuntime( 3425): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3425): CheckJNI is ON
+E/memtrack( 3425): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3425): failed to load memtrack module: -2
+D/AndroidRuntime( 3425): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3425): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): en	StradaOS
+W/StradaI18n( 2578): en	None
+W/StradaI18n( 2578): en	Phone
+W/StradaI18n( 2578): en	Camera
+W/StradaI18n( 2578): en	Botón de micrófono en el inicio
+W/StradaI18n( 2578): en	Tócalo y habla. Arrástralo para cambiarlo de lugar
+W/StradaI18n( 2578): en	Responder en voz alta
+W/StradaI18n( 2578): en	StradaOS confirma lo que hizo («Vamos a Macayepos»)
+W/StradaI18n( 2578): en	Tecla de voz del volante
+W/StradaI18n( 2578): en	Si el volante o el radio tienen botón de voz o búsqueda
+W/StradaI18n( 2578): en	Reconocer sin internet
+W/StradaI18n( 2578): en	Si el equipo tiene el español descargado (Android 6+). Funciona en zonas sin señal
+W/StradaI18n( 2578): en	Volver a centrar el botón
+W/StradaI18n( 2578): en	Si quedó escondido detrás de algo
+W/StradaI18n( 2578): en	También puedes poner «Comandos de voz» en un botón de la barra
+W/StradaI18n( 2578): en	¿Qué puedo decir?
+W/StradaI18n( 2578): en	Mensajes en voz alta
+W/StradaI18n( 2578): en	Leer mensajes nuevos
+W/StradaI18n( 2578): en	WhatsApp, Telegram y SMS que lleguen a esta pantalla
+W/StradaI18n( 2578): en	Leer también el texto
+W/StradaI18n( 2578): en	Apagado: solo dice quién escribió (útil con pasajeros)
+W/StradaI18n( 2578): en	Enviar sin confirmar
+W/StradaI18n( 2578): en	Apagado: muestra la respuesta y espera que toques «Enviar»
+W/StradaI18n( 2578): en	Activar el acceso a notificaciones
+W/StradaI18n( 2578): en	Sin esto StradaOS no ve los mensajes
+W/StradaI18n( 2578): en	Asistente (Jarvis)
+W/StradaI18n( 2578): en	Conversar con la IA
+W/StradaI18n( 2578): en	Lo que no sea una orden (música, rutas…) se lo preguntas al asistente
+W/StradaI18n( 2578): en	IA y API key
+W/StradaI18n( 2578): en	Claude, Gemini, Groq… es la misma que explica los códigos del motor
+W/StradaI18n( 2578): en	Not set up
+W/StradaI18n( 2578): en	Seguir escuchando
+W/StradaI18n( 2578): en	Después de responder vuelve a escuchar. Di «gracias» o «listo» para terminar
+W/StradaI18n( 2578): en	Nombre del asistente
+W/StradaI18n( 2578): en	Jarvis
+W/StradaI18n( 2578): en	La voz con la que habla StradaOS (navegación, mensajes y asistente)
+W/StradaI18n( 2578): en	Automatic
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3437): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3437
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3442): 
+D/AndroidRuntime( 3442): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3442): CheckJNI is ON
+E/memtrack( 3442): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3442): failed to load memtrack module: -2
+D/AndroidRuntime( 3442): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3442): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/StradaI18n( 2578): en	API Demos
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/StradaI18n( 2578): en	Browser
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/StradaI18n( 2578): en	Calculator
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/StradaI18n( 2578): en	Calendar
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/StradaI18n( 2578): en	Clock
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3454): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3454
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3459): 
+D/AndroidRuntime( 3459): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3459): CheckJNI is ON
+E/memtrack( 3459): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3459): failed to load memtrack module: -2
+D/AndroidRuntime( 3459): Calling main entry com.android.commands.input.Input
+I/Input   ( 3459): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=304834, downTime=304834, deviceId=-1, source=0x101 }
+I/Input   ( 3459): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=304834, downTime=304834, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3459): Shutting down VM
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3471): 
+D/AndroidRuntime( 3471): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3471): CheckJNI is ON
+E/memtrack( 3471): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3471): failed to load memtrack module: -2
+D/AndroidRuntime( 3471): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3471): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): pt	mph
+W/StradaI18n( 2578): pt	Android Auto
+W/StradaI18n( 2578): pt	CarPlay
+W/StradaI18n( 2578): pt	Bluetooth
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): pt	Comandos de voz
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3484): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3484
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3489): 
+D/AndroidRuntime( 3489): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3489): CheckJNI is ON
+E/memtrack( 3489): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3489): failed to load memtrack module: -2
+D/AndroidRuntime( 3489): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3489): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): pt	StradaOS
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3501): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3501
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3506): 
+D/AndroidRuntime( 3506): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3506): CheckJNI is ON
+E/memtrack( 3506): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3506): failed to load memtrack module: -2
+D/AndroidRuntime( 3506): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3506): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): pt	Carátula por defecto
+W/StradaI18n( 2578): pt	La imagen que se ve cuando la canción no trae carátula
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3518): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3518
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3523): 
+D/AndroidRuntime( 3523): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3523): CheckJNI is ON
+E/memtrack( 3523): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3523): failed to load memtrack module: -2
+D/AndroidRuntime( 3523): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3523): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3536): 
+D/AndroidRuntime( 3536): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3536): CheckJNI is ON
+E/memtrack( 3536): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3536): failed to load memtrack module: -2
+D/AndroidRuntime( 3536): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3536): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): it	mph
+W/StradaI18n( 2578): it	Android Auto
+W/StradaI18n( 2578): it	CarPlay
+W/StradaI18n( 2578): it	Bluetooth
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): it	Comandos de voz
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3549): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3549
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3554): 
+D/AndroidRuntime( 3554): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3554): CheckJNI is ON
+E/memtrack( 3554): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3554): failed to load memtrack module: -2
+D/AndroidRuntime( 3554): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3554): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): it	StradaOS
+W/StradaI18n( 2578): it	Configura
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3566): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3566
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3571): 
+D/AndroidRuntime( 3571): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3571): CheckJNI is ON
+E/memtrack( 3571): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3571): failed to load memtrack module: -2
+D/AndroidRuntime( 3571): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3571): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): de	mph
+W/StradaI18n( 2578): de	Android Auto
+W/StradaI18n( 2578): de	CarPlay
+W/StradaI18n( 2578): de	Bluetooth
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): de	Comandos de voz
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3584): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3584
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3589): 
+D/AndroidRuntime( 3589): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3589): CheckJNI is ON
+E/memtrack( 3589): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3589): failed to load memtrack module: -2
+D/AndroidRuntime( 3589): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3589): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+W/StradaI18n( 2578): de	StradaOS
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3601): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3601
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3606): 
+D/AndroidRuntime( 3606): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3606): CheckJNI is ON
+E/memtrack( 3606): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3606): failed to load memtrack module: -2
+D/AndroidRuntime( 3606): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3606): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3619): 
+D/AndroidRuntime( 3619): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3619): CheckJNI is ON
+E/memtrack( 3619): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3619): failed to load memtrack module: -2
+D/AndroidRuntime( 3619): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3619): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3632): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3632
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3637): 
+D/AndroidRuntime( 3637): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3637): CheckJNI is ON
+E/memtrack( 3637): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3637): failed to load memtrack module: -2
+D/AndroidRuntime( 3637): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3637): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3649): 
+D/AndroidRuntime( 3649): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3649): CheckJNI is ON
+E/memtrack( 3649): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3649): failed to load memtrack module: -2
+D/AndroidRuntime( 3649): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3649): Shutting down VM
+E/art     ( 3649): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 3649): NOTE: attach of thread 'Binder_1' failed
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3660): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3660
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3665): 
+D/AndroidRuntime( 3665): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3665): CheckJNI is ON
+E/memtrack( 3665): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3665): failed to load memtrack module: -2
+D/AndroidRuntime( 3665): Calling main entry com.android.commands.input.Input
+I/Input   ( 3665): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=381829, downTime=381829, deviceId=-1, source=0x101 }
+I/Input   ( 3665): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=381829, downTime=381829, deviceId=-1, source=0x101 }
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+D/AndroidRuntime( 3665): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3677): 
+D/AndroidRuntime( 3677): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3677): CheckJNI is ON
+E/memtrack( 3677): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3677): failed to load memtrack module: -2
+D/AndroidRuntime( 3677): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3677): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3689): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3689
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3694): 
+D/AndroidRuntime( 3694): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3694): CheckJNI is ON
+E/memtrack( 3694): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3694): failed to load memtrack module: -2
+D/AndroidRuntime( 3694): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3694): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3707): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3707
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3712): 
+D/AndroidRuntime( 3712): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3712): CheckJNI is ON
+E/memtrack( 3712): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3712): failed to load memtrack module: -2
+D/AndroidRuntime( 3712): Calling main entry com.android.commands.input.Input
+I/Input   ( 3712): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=398904, downTime=398904, deviceId=-1, source=0x101 }
+I/Input   ( 3712): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=398904, downTime=398904, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3712): Shutting down VM
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3724): 
+D/AndroidRuntime( 3724): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3724): CheckJNI is ON
+E/memtrack( 3724): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3724): failed to load memtrack module: -2
+D/AndroidRuntime( 3724): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3724): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3737): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3737
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3742): 
+D/AndroidRuntime( 3742): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3742): CheckJNI is ON
+E/memtrack( 3742): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3742): failed to load memtrack module: -2
+D/AndroidRuntime( 3742): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3742): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3755): 
+D/AndroidRuntime( 3755): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3755): CheckJNI is ON
+E/memtrack( 3755): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3755): failed to load memtrack module: -2
+D/AndroidRuntime( 3755): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3755): Shutting down VM
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+W/SubtypeSwitcher( 1847): Can't find emoji subtype
+W/SubtypeSwitcher( 1847): No input method subtype found; returning dummy subtype: android.view.inputmethod.InputMethodSubtype@d78b2ed0
+W/ViewPager( 1847): Requested offscreen page limit 0 too small; defaulting to 1
+W/AudioTrack( 1489): AUDIO_OUTPUT_FLAG_FAST denied by client
+I/LatinIME( 1847): Starting input. Cursor position = 5,5
+D/OpenGLRenderer( 1847): Render dirty regions requested: true
+D/        ( 1847): HostConnection::get() New Host Connection established 0xabf79290, tid 1847
+D/Atlas   ( 1847): Validating map...
+D/        ( 1847): HostConnection::get() New Host Connection established 0xb306e0b0, tid 3773
+I/OpenGLRenderer( 1847): Initialized EGL, version 1.4
+D/EGL_emulation( 1847): eglCreateContext: 0xb306c0a0: maj 3 min 0 rcv 3
+D/EGL_emulation( 1847): eglMakeCurrent: 0xb306c0a0: ver 3 0
+E/eglCodecCommon( 1847): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 1847): glUtilsParamSize: unknow param 0x00008824
+D/OpenGLRenderer( 1847): Enabling debug mode 0
+D/EGL_emulation( 1847): eglMakeCurrent: 0xb306c0a0: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3775): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3775
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3780): 
+D/AndroidRuntime( 3780): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3780): CheckJNI is ON
+E/memtrack( 3780): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3780): failed to load memtrack module: -2
+D/AndroidRuntime( 3780): Calling main entry com.android.commands.input.Input
+I/Input   ( 3780): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=420323, downTime=420323, deviceId=-1, source=0x101 }
+I/Input   ( 3780): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=420323, downTime=420323, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3780): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/AndroidRuntime( 3792): 
+D/AndroidRuntime( 3792): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3792): CheckJNI is ON
+E/memtrack( 3792): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3792): failed to load memtrack module: -2
+D/AndroidRuntime( 3792): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3792): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3804): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3804
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3809): 
+D/AndroidRuntime( 3809): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3809): CheckJNI is ON
+E/memtrack( 3809): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3809): failed to load memtrack module: -2
+D/AndroidRuntime( 3809): Calling main entry com.android.commands.input.Input
+I/Input   ( 3809): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=427039, downTime=427039, deviceId=-1, source=0x101 }
+I/Input   ( 3809): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=427039, downTime=427039, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3809): Shutting down VM
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/AndroidRuntime( 3821): 
+D/AndroidRuntime( 3821): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3821): CheckJNI is ON
+E/memtrack( 3821): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3821): failed to load memtrack module: -2
+D/AndroidRuntime( 3821): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3821): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3833): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3833
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3838): 
+D/AndroidRuntime( 3838): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3838): CheckJNI is ON
+E/memtrack( 3838): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3838): failed to load memtrack module: -2
+D/AndroidRuntime( 3838): Calling main entry com.android.commands.input.Input
+I/Input   ( 3838): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=433807, downTime=433807, deviceId=-1, source=0x101 }
+I/Input   ( 3838): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=433807, downTime=433807, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3838): Shutting down VM
+W/InputEventReceiver( 2578): Attempted to finish an input event but the input event receiver has already been disposed.
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/AndroidRuntime( 3850): 
+D/AndroidRuntime( 3850): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3850): CheckJNI is ON
+E/memtrack( 3850): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3850): failed to load memtrack module: -2
+D/AndroidRuntime( 3850): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3850): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/AndroidRuntime( 3863): 
+D/AndroidRuntime( 3863): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3863): CheckJNI is ON
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/memtrack( 3863): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3863): failed to load memtrack module: -2
+D/AndroidRuntime( 3863): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3863): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.camera: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.contacts: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.customlocale2: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.development_settings: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.providers.downloads.ui: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.email: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.mms: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.music: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.quicksearchbox: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.settings: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.speechrecorder: Resource ID #0x0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3875): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3875
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3880): 
+D/AndroidRuntime( 3880): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3880): CheckJNI is ON
+E/memtrack( 3880): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3880): failed to load memtrack module: -2
+D/AndroidRuntime( 3880): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3880): Shutting down VM
+E/art     ( 3880): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 3880): NOTE: attach of thread 'Binder_1' failed
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.browser: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calculator2: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.calendar: Resource ID #0x0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.android.camera: Resource ID #0x0
+I/LatinIME( 1847): Starting input. Cursor position = 0,0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 1847): eglMakeCurrent: 0xb306c0a0: ver 3 0
+I/LatinIME:LogUtils( 1847): Dictionary info: dictionary = contacts.en_US ; version = 1797014663 ; date = ?
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3893): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3893
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3898): 
+D/AndroidRuntime( 3898): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3898): CheckJNI is ON
+E/memtrack( 3898): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3898): failed to load memtrack module: -2
+D/AndroidRuntime( 3898): Calling main entry com.android.commands.input.Input
+I/Input   ( 3898): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=454328, downTime=454328, deviceId=-1, source=0x101 }
+I/Input   ( 3898): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=454328, downTime=454328, deviceId=-1, source=0x101 }
+D/AndroidRuntime( 3898): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/AndroidRuntime( 3910): 
+D/AndroidRuntime( 3910): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3910): CheckJNI is ON
+E/memtrack( 3910): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3910): failed to load memtrack module: -2
+D/AndroidRuntime( 3910): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3910): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/AndroidRuntime( 3922): 
+D/AndroidRuntime( 3922): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3922): CheckJNI is ON
+E/memtrack( 3922): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3922): failed to load memtrack module: -2
+D/AndroidRuntime( 3922): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3922): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+I/StradaMapa( 2578): calle (Photon): null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3942): HostConnection::get() New Host Connection established 0xb674e3d0, tid 3942
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3947): 
+D/AndroidRuntime( 3947): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3947): CheckJNI is ON
+E/memtrack( 3947): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3947): failed to load memtrack module: -2
+D/AndroidRuntime( 3947): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3947): Shutting down VM
+E/art     ( 3947): Thread attaching while runtime is shutting down: Binder_1
+I/AndroidRuntime( 3947): NOTE: attach of thread 'Binder_1' failed
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3958): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3958
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3963): 
+D/AndroidRuntime( 3963): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3963): CheckJNI is ON
+E/memtrack( 3963): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3963): failed to load memtrack module: -2
+D/AndroidRuntime( 3963): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3963): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/AndroidRuntime( 3980): 
+D/AndroidRuntime( 3980): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3980): CheckJNI is ON
+E/memtrack( 3980): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3980): failed to load memtrack module: -2
+D/AndroidRuntime( 3980): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3980): Shutting down VM
+E/art     ( 3980): Thread attaching while runtime is shutting down: Binder_2
+I/AndroidRuntime( 3980): NOTE: attach of thread 'Binder_2' failed
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+W/ResourceType( 2578): No package identifier when getting value for resource number 0x00000000
+W/PackageManager( 2578): Failure retrieving resources for com.example.android.apis: Resource ID #0x0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 1847): eglMakeCurrent: 0xb306c0a0: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/gralloc_ranchu( 1142): gralloc_alloc: Creating ashmem region of size 2457600
+D/        ( 3993): HostConnection::get() New Host Connection established 0xb664e3d0, tid 3993
+E/EGL_emulation( 1142): tid 1142: eglCreateSyncKHR(1865): error 0x3004 (EGL_BAD_ATTRIBUTE)
+D/AndroidRuntime( 3998): 
+D/AndroidRuntime( 3998): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3998): CheckJNI is ON
+E/memtrack( 3998): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 3998): failed to load memtrack module: -2
+D/AndroidRuntime( 3998): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1489): START u0 {flg=0x10000000 cmp=com.stradaos.launcher.debug/com.stradaos.launcher.Main (has extras)} from uid 0 on display 0
+D/AndroidRuntime( 3998): Shutting down VM
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+E/BluetoothAdapter( 2578): Bluetooth binder is null
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0
+D/EGL_emulation( 2578): eglMakeCurrent: 0xaeb0c160: ver 3 0

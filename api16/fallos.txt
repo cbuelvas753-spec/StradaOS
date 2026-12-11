@@ -1,0 +1,12 @@
+2026-12-11 18:38:19 · v2.47.1-prueba · Android 4.1.2 (API 16) · unknown Android SDK built for x86
+Prueba «ajustes:4» falló: java.lang.NoClassDefFoundError: com.stradaos.launcher.MediaListener
+
+2026-12-11 18:42:40 · v2.47.1-prueba · Android 4.1.2 (API 16) · unknown Android SDK built for x86
+PRUEBA verificar-apk: propio=true otro=false
+
+2026-12-11 18:42:52 · v2.47.1-prueba · Android 4.1.2 (API 16) · unknown Android SDK built for x86
+Prueba «ajustes:4» falló: java.lang.NoClassDefFoundError: com.stradaos.launcher.MediaListener
+
+2026-12-11 18:44:32 · v2.47.1-prueba · Android 4.1.2 (API 16) · unknown Android SDK built for x86
+PRUEBA odo-sim: ok=true sumo=7.4492188 esperado=7.450246
+
